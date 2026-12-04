@@ -16,8 +16,7 @@
  *  10. ลูกเล่นตามเมาส์ (ระดับ full · คอม ≥ 1024 · เมาส์จริง) — การ์ดลอยเอนตามเมาส์ ·
  *      การ์ดเอียง 3 มิติ + แสงสะท้อน · หลังไพ่โฮโลแกรม · ปุ่มแม่เหล็ก — ตัวฟังเดียว อัปเดตครั้งเดียวต่อเฟรม
  *  11. กระดาษโน้ตร่วงลงแปะครั้งเดียวตอนส่วนเข้าจอ (is-wait ➔ is-in) — แบบผูกการเลื่อนอ่านยาก (เจ้าของ 2026-10-13)
- *   5. แม่หมอตัวจริงที่ว่างเร็วสุด — ยิง `/api/marketplace/readers/featured` ตอนกล่องใกล้จอเท่านั้น
- *      ใส่ข้อความด้วย textContent (ข้อมูลจากฐานข้อมูล ห้าม innerHTML) · ไม่มีใคร/อ่านไม่ได้ = ปล่อยลิงก์ล้วน
+ *   5. (ถอดแล้ว 2026-12-04) แม่หมอตัวจริงที่ว่างเร็วสุด — ระบบปรึกษาแม่หมอถูกถอดออกจากเว็บ
  *
  * ⚠️ ส่วนต่าง ๆ อยู่ใน island `TarotFlow` ซึ่งถอด/ใส่ DOM ใหม่เมื่อเข้า-ออกขั้นดูดวง (เหตุผลเดียวกับ home-track.ts)
  *    จึงสแกนหา element ใหม่เมื่อ DOM ที่เกี่ยวข้องถูกใส่เข้ามาเท่านั้น
@@ -121,10 +120,6 @@ const observer =
               if (entry.isIntersecting) visibleClocks.add(el);
               else visibleClocks.delete(el);
             }
-            if (el.hasAttribute("data-ui2-readers") && entry.isIntersecting) {
-              observer?.unobserve(el);
-              void loadReaders().then((list) => fillReaders(el, list));
-            }
             if (el.hasAttribute("data-ui2-hide-sticky")) {
               if (entry.isIntersecting) hidesSticky.add(el);
               else hidesSticky.delete(el);
@@ -137,72 +132,6 @@ const observer =
       )
     : null;
 
-/* ── 5. แม่หมอตัวจริง ────────────────────────────────────────────────── */
-interface FeaturedReader {
-  id: string;
-  name: string;
-  avatarUrl: string | null;
-  specialties: string[];
-  priceThb: number;
-  live: boolean;
-  nextSlot: number | null;
-}
-let readersRequest: Promise<FeaturedReader[]> | null = null;
-const loadReaders = () =>
-  (readersRequest ??= fetch("/api/marketplace/readers/featured", { credentials: "omit" })
-    .then((r) => (r.ok ? r.json() : { readers: [] }))
-    .then((d: { readers?: FeaturedReader[] }) => (Array.isArray(d.readers) ? d.readers : []))
-    .catch(() => []));
-
-function make<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text?: string): HTMLElementTagNameMap[K] {
-  const n = document.createElement(tag);
-  n.className = cls;
-  if (text) n.textContent = text;
-  return n;
-}
-
-function fillReaders(box: Element, readers: FeaturedReader[]): void {
-  const list = box.querySelector<HTMLElement>("[data-ui2-readers-list]");
-  if (!list || readers.length === 0 || list.childElementCount > 0) return;
-  const en = box.getAttribute("data-ui2-readers") === "en";
-  const when = new Intl.DateTimeFormat(en ? "en-GB" : "th-TH", {
-    timeZone: "Asia/Bangkok",
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-  for (const r of readers) {
-    const li = make("li", "ui2-reader");
-    const a = make("a", "ui2-reader-link");
-    a.href = `/readers/${encodeURIComponent(r.id)}`;
-    const avatar = make("span", "ui2-reader-avatar");
-    avatar.setAttribute("aria-hidden", "true");
-    if (r.avatarUrl && /^(https:\/\/|\/)/.test(r.avatarUrl)) {
-      const img = make("img", "");
-      img.src = r.avatarUrl;
-      img.alt = "";
-      img.loading = "lazy";
-      img.width = 44;
-      img.height = 44;
-      avatar.append(img);
-    } else avatar.textContent = r.name.slice(0, 1);
-    const body = make("span", "ui2-reader-body");
-    body.append(make("span", "ui2-reader-name", r.name));
-    if (r.specialties.length) body.append(make("span", "ui2-reader-meta", r.specialties.join(" · ")));
-    const slot = r.live
-      ? en ? "Live queue open now" : "เปิดคิวสดอยู่ตอนนี้"
-      : r.nextSlot
-        ? `${en ? "Next free" : "ว่าง"} ${when.format(new Date(r.nextSlot))}`
-        : "";
-    body.append(make("span", `ui2-reader-meta${r.live ? " is-live" : ""}`, `${slot}${slot ? " · " : ""}${en ? "from" : "เริ่ม"} ${r.priceThb.toLocaleString(en ? "en-US" : "th-TH")} ${en ? "THB" : "บาท"}`));
-    a.append(avatar, body);
-    li.append(a);
-    list.append(li);
-  }
-  list.hidden = false;
-}
 
 /* ── 6. หัวเว็บกระจกมืด ──────────────────────────────────────────────── */
 const underHeader = new Set<Element>();
@@ -225,7 +154,7 @@ const headerObserver =
       )
     : null;
 
-const WATCHED = `[data-anim-section], ${CLOCK}, [data-ui2-hide-sticky], [data-ui2-readers], [data-ui2-dark]`;
+const WATCHED = `[data-anim-section], ${CLOCK}, [data-ui2-hide-sticky], [data-ui2-dark]`;
 const seen = new WeakSet<Element>();
 function scan(): void {
   // element ที่ถูกถอดออกจาก DOM ไปแล้วต้องไม่ค้างอยู่ในชุดนับ ไม่งั้นนาฬิกาเดินต่อ/แถบซ่อนถาวร

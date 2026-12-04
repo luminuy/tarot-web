@@ -74,7 +74,6 @@ check(
 /** ไฟล์ที่ได้รับอนุญาตให้เขียนเขตเวลา/ออฟเซ็ตเองได้ — ทุกบรรทัดต้องมีเหตุผล */
 const TZ_EXEMPT: Record<string, string> = {
   "src/lib/time/bangkok.ts": "โมดูลกลางเอง",
-  "src/lib/marketplace/queue.repo.ts": "ค่าที่เขียนลงคอลัมน์ `timezone` ของแม่หมอ — เป็นข้อมูล ไม่ใช่ตรรกะ",
   "src/data/natal/cities-world.ts": "ไฟล์สร้างอัตโนมัติจาก GeoNames — รายชื่อเขตเวลาของเมืองทั่วโลก 356 เขต (ข้อมูล ไม่ใช่ตรรกะเส้นแบ่งวัน)",
 };
 
@@ -492,14 +491,6 @@ check(
     "A5-02 · A5-19: สมุดบันทึกมีปุ่มกาง (aria-expanded) + ยืนยันก่อนลบทีละรายการ",
     /aria-expanded=\{isExpanded\}/.test(history) && /const handleDelete[\s\S]{0,1500}window\.confirm/.test(history),
   );
-  check(
-    "A5-04: ปุ่มล้างคำค้นหน้าแม่หมอมีชื่อ",
-    /aria-label="ล้างคำค้นหา"/.test(src("src/components/readers/ReadersDirectory.tsx")),
-  );
-  check(
-    "A5-05: สวิตช์เปิดรับคิวสดเป็น role=switch พร้อม aria-checked",
-    /role="switch"[\s\S]{0,80}aria-checked=\{isLiveOpen\}/.test(src("src/app/(th)/readers/console/page.tsx")),
-  );
   for (const f of ["src/app/_shared/pages/reading-chat-th.tsx", "src/app/_shared/pages/reading-chat-en.tsx"]) {
     check(`A5-07: ${f} โหลดห้องแชทผ่าน withMotionScope (เคารพ reduced-motion)`, /withMotionScope\(/.test(src(f)));
   }
@@ -756,7 +747,6 @@ check(
     "src/lib/ai/intent.ts",
     "src/lib/ai/karmic.ts",
     "src/lib/ai/numerology.ts",
-    "src/lib/studio/draft.ts",
     "src/data/cards/visual-lore.ts",
     "src/data/cards/visual-lore-en.ts",
     "src/app/api/reading/[id]/chat/route.ts",
@@ -886,7 +876,7 @@ check(
   const robotsSrc = fs.readFileSync(path.join(ROOT, "src/app/robots.ts"), "utf-8");
   const privateBlock = /const PRIVATE_PATHS = \[([^\]]*)\]/.exec(robotsSrc)?.[1] ?? "";
   const disallowed = [...privateBlock.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-  const noindexPaths = ["/account", "/admin", "/tester", "/reset-password", "/readers/console", "/readers/queue"];
+  const noindexPaths = ["/account", "/admin", "/tester", "/reset-password"];
   const blockedNoindex = noindexPaths.filter((p) => disallowed.some((d) => p === d.replace(/\/$/, "") || p.startsWith(d)));
   check(
     "A6-06: robots.txt ไม่ Disallow หน้าที่มี noindex ในตัว (ให้บอตอ่าน noindex ได้)",
@@ -900,8 +890,6 @@ check(
       "src/app/(th)/admin/layout.tsx",
       "src/app/(th)/tester/layout.tsx",
       "src/app/(th)/reset-password/layout.tsx",
-      "src/app/(th)/readers/console/layout.tsx",
-      "src/app/(th)/readers/queue/layout.tsx",
     ].every((f) => /index:\s*false/.test(src(f))),
   );
   // A6-08: breadcrumb ต้องส่ง path กลาง — ฟังก์ชันโยน error เมื่อได้ /en/...
@@ -933,7 +921,7 @@ check(
   }
   for (const m of llms.matchAll(/\d+\s+(?:indexed\s+)?pages\b/gi)) wrong.push(`"${m[0]}" (ห้ามใส่จำนวนหน้า)`);
   check("A7-05: llms.txt ไม่มีเลขจำนวนผัง/บทความ/หน้าที่ไม่ตรงของจริง", wrong.length === 0, wrong.join(" · "));
-  const sections = ["/spreads", "/cards", "/blog", "/daily", "/pick-a-card", "/questions", "/cards/zodiac", "/readers"];
+  const sections = ["/spreads", "/cards", "/blog", "/daily", "/pick-a-card", "/questions", "/cards/zodiac"];
   const missingSections = sections.filter((p) => !llms.includes(`https://seertarot.net${p})`));
   check("A7-05: llms.txt ลิงก์ครบทุกหมวดหลัก (รวมคำถามยอดฮิต · ไพ่ประจำราศี · Pick a Card)", missingSections.length === 0, missingSections.join(" · "));
 }
@@ -1036,12 +1024,11 @@ check(
     /PUBLIC_API_PATHS = \["\/api\/share\/image\/"\]/.test(robots) &&
       (robots.match(/disallow: PRIVATE_PATHS/g) ?? []).length === (robots.match(/allow: \["\/", \.\.\.PUBLIC_API_PATHS\]/g) ?? []).length,
   );
-  const readerPage = src("src/app/(th)/readers/[id]/page.tsx");
   check(
-    "A7-04: โปรไฟล์แม่หมอมี openGraph/twitter ของตัวเอง + sitemap โปรไฟล์ประกาศใน robots.txt",
-    /openGraph:\s*\{[^\n]*\burl\b/.test(readerPage) && /twitter:/.test(readerPage) &&
-      fs.existsSync(path.join(ROOT, "src/app/(th)/readers/sitemap.ts")) && robots.includes("/readers/sitemap.xml"),
+    "A7-04: ระบบแม่หมอถอดแล้ว — robots.txt ไม่ประกาศ sitemap โปรไฟล์แม่หมอที่ไม่มีอยู่จริง",
+    !robots.includes("/readers/sitemap.xml") && !fs.existsSync(path.join(ROOT, "src/app/(th)/readers")),
   );
+
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

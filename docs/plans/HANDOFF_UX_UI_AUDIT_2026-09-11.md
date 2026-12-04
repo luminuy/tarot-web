@@ -321,7 +321,7 @@ children: (props: { id: string; "aria-describedby"?: string; "aria-invalid"?: bo
 | [`LoveOneCardClient.tsx`](../../src/components/love/LoveOneCardClient.tsx) | 332 · 344 | ชื่อคุณ · ชื่ออีกฝ่าย |
 | [`CardsExplorer.tsx`](../../src/components/encyclopedia/CardsExplorer.tsx) | 161 | ค้นหาไพ่ 78 ใบ |
 | [`BlogIndexClient.tsx`](../../src/components/blog/BlogIndexClient.tsx) | 134 | ค้นหาบทความ |
-| [`ReadersDirectory.tsx`](../../src/components/readers/ReadersDirectory.tsx) | 49 | ค้นหาแม่หมอ |
+| `ReadersDirectory.tsx` | 49 | ค้นหาแม่หมอ |
 | [`AllCardsTable.tsx`](../../src/components/encyclopedia/AllCardsTable.tsx) · `TarotEncyclopediaModal.tsx` · [`ReadingHistoryModal.tsx`](../../src/components/history/ReadingHistoryModal.tsx) · `BookQueueModal.tsx` · [`ContentEditor.tsx`](../../src/components/admin/ContentEditor.tsx) ×2 | — | ค้นหา · checkbox ยินยอม · select แอดมิน |
 
 > ⚠️ `placeholder` **ไม่ใช่ label** — มันหายไปทันทีที่ผู้ใช้เริ่มพิมพ์ และ screen reader หลายตัวไม่อ่านมันเลย
@@ -404,7 +404,7 @@ children: (props: { id: string; "aria-describedby"?: string; "aria-invalid"?: bo
 | [`AuthModal.tsx:416,439,475`](../../src/components/auth/AuthModal.tsx) | 3 | 🔴 **ผู้ใช้ทุกคน** — `placeholder-[#756F66]/50` ใน 3 ช่องกรอก |
 | [`admin/page.tsx`](../../src/app/%28th%29/admin/page.tsx) | 3 | แอดมินเท่านั้น |
 | [`CardsExplorer.tsx:166`](../../src/components/encyclopedia/CardsExplorer.tsx) | 1 | 🔴 **ผู้ใช้ทุกคน** — placeholder ค้นหาไพ่ |
-| [`ReadersDirectory.tsx:54`](../../src/components/readers/ReadersDirectory.tsx) | 1 | 🔴 **ผู้ใช้ทุกคน** — placeholder ค้นหาแม่หมอ |
+| `ReadersDirectory.tsx:54` | 1 | 🔴 **ผู้ใช้ทุกคน** — placeholder ค้นหาแม่หมอ |
 | [`AdminOverview.tsx`](../../src/components/admin/AdminOverview.tsx) | 1 | แอดมินเท่านั้น |
 
 **หนักกว่าที่คิด**: 5 จุดที่ผู้ใช้เห็นเป็น `placeholder-[#756F66]/50` และ `/60` — คือสีที่ตกเกณฑ์อยู่แล้ว **ยังถูกลดความทึบลงอีกครึ่งหนึ่ง**
@@ -479,7 +479,7 @@ children: (props: { id: string; "aria-describedby"?: string; "aria-invalid"?: bo
 | ไฟล์ | จำนวน | ตัวอย่าง |
 |---|---:|---|
 | `TarotEncyclopediaModal.tsx` | 18 | `ทั้งหมด (78)` · `ชุดหลัก Major (22)` · `ปิดความหมายไพ่ทาโรต์` |
-| [`ReadersDirectory.tsx`](../../src/components/readers/ReadersDirectory.tsx) | 6 | `ค้นหาแม่หมอ…` · `ไม่พบแม่หมอที่ตรงกับเงื่อนไข` |
+| `ReadersDirectory.tsx` | 6 | `ค้นหาแม่หมอ…` · `ไม่พบแม่หมอที่ตรงกับเงื่อนไข` |
 | `BookQueueModal.tsx` | 10 | `ค่าบริการ / บูชาครู` |
 | `RitualStepProgress.tsx:32,87` | 2 | `aria-label="ความคืบหน้าการดูดวง"` — **อยู่ในเส้นทางหลักของ EN** |
 | [`Button.tsx:39`](../../src/components/ui/Button.tsx) | 1 | `กำลังดำเนินการ…` |

@@ -12,7 +12,6 @@ import type { TarotCard } from "@/data/cards/types";
 import { useCardResolver } from "@/data/cards/client-deck";
 import { ElementalBalanceWidget } from "@/components/reading/ElementalBalanceWidget";
 import { OracleMantraCard } from "@/components/reading/OracleMantraCard";
-import { trackEvent } from "@/lib/analytics";
 import { AccuracyRatingWidget } from "./AccuracyRatingWidget";
 import { ProvablyFairPanel } from "./ProvablyFairPanel";
 import { CollapsibleCard } from "./CollapsibleCard";
@@ -499,29 +498,6 @@ isEnglish
                   }))}
               />
 
-              {/* Real Human Reader Marketplace Consultation CTA */}
-              <div className="altar-card-porcelain !rounded-lg p-4 space-y-2.5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="space-y-1">
-                    <h5 className="font-serif-th text-xs sm:text-sm font-bold text-ink-deep flex items-center gap-1.5">
-                      
-                      {isEnglish ? "Consult a Certified Human Master" : "ปรึกษาแม่หมอตัวจริงเพิ่มเติม"}
-                    </h5>
-                    <p className="text-xs text-muted font-serif-th leading-relaxed">
-                      {isEnglish
-                        ? "If you seek deep personal clarity, forward your drawn card directly for a private session."
-                        : "หากต้องการพูดคุยเจาะลึกเฉพาะบุคคล สามารถส่งต่อผลไพ่ใบนี้เพื่อปรึกษาแม่หมอผู้เชี่ยวชาญได้"}
-                    </p>
-                  </div>
-                  <Link
-                    href="/readers"
-                    onClick={() => trackEvent("reader_consult_click", { source: "stream_end" })}
-                    className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-gold-ink hover:bg-gold-ink-deep text-surface font-serif-th font-bold text-xs hover:opacity-95 active:scale-95 transition cursor-pointer whitespace-nowrap"
-                  >
-                    <span>{isEnglish ? "Consult Human Reader" : "ปรึกษาแม่หมอตัวจริง"}</span>
-                  </Link>
-                </div>
-              </div>
             </div>
           </CollapsibleCard>
         </div>

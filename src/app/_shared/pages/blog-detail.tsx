@@ -130,12 +130,14 @@ export function BlogDetailContent({
     // แหล่งเดียวกับ sitemap lastmod และวันที่ที่มองเห็นบนหน้า (B3-04)
     dateModified: articleModifiedAt(article),
     inLanguage: locale,
-    /* ผู้เขียนต้องเป็น `Person` ที่มีชื่อจริงของบ้านนี้ (E-E-A-T)
-       เดิมใส่เป็น `Organization` ทับชื่อผู้เขียนที่มีอยู่แล้วใน `article.author` */
+    /* ผู้เขียนคือ "ทีมงาน SeerTarot" (Organization) ชี้หน้า /about ที่บอกว่าใครดูแลเว็บและคำทำนายมาจากไหน
+       เดิมเป็น `Person` ชื่อ "แม่หมอแห่งวิหาร SeerTarot" ชี้หน้าแรก — เป็นชื่อสมมติ ไม่ใช่คนจริง
+       = สัญญาณความน่าเชื่อถือติดลบตามแนว Core Update (คำสั่งเจ้าของ 2026-12-04 · ไบไลน์บนหน้าใช้ชื่อเดียวกัน)
+       `/about` ยังไม่มีฉบับอังกฤษ — ชี้ฉบับไทยเสมอ (เหมือน question-page) */
     author: {
-      "@type": "Person",
-      name: getArticleAuthor(article, locale), // ตัวเดียวกับไบไลน์ที่มองเห็นบนหน้า (A7-01)
-      url: localizedUrl("/", locale),
+      "@type": "Organization",
+      name: getArticleAuthor(article, locale),
+      url: localizedUrl("/about", "th"),
     },
     publisher: {
       "@type": "Organization",

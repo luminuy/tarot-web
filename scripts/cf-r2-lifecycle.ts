@@ -7,8 +7,7 @@
  *
  * 1. `SHARE_BUCKET` (ภาพการ์ดแชร์ `<id>.png` · `<id>.json` · src/app/api/share/image/route.ts)
  *    ลบเองทั้ง bucket เมื่อครบ 90 วันตาม PDPA — กฎเดียว `expire-share-90d`
- * 2. `STUDIO_BUCKET` (โลโก้สตูดิโอแม่หมอ `studio-logo/`) ต้องเก็บถาวร — ยืนยันว่าไม่มีกฎลบข้อไหนครอบ
- *    (รวมกฎที่คนตั้งด้วยมือใน dashboard) เจอ = ล้มพร้อมบอกชื่อกฎ ไม่เขียนอะไร
+ * (`STUDIO_BUCKET` โลโก้ Reader Studio — ถอด binding และการตรวจพร้อมระบบ 2026-12-04 · bucket ยังอยู่ในบัญชี)
  *
  * ## ประวัติ
  *
@@ -31,8 +30,6 @@ import { r2BucketName } from "./lib/wrangler-r2";
 const SHARE_RETENTION_DAYS = 90;
 /** กฎเก่าที่กฎทั้ง bucket มาแทน: กฎมือ `auto-delete-90d` + กฎราย prefix 16 ข้อของรุ่น 2026-10-24 */
 const SUPERSEDED_RULE_IDS = ["auto-delete-90d", ...[..."0123456789abcdef"].map((c) => `expire-share-${c}`)];
-/** key ใน bucket โลโก้ที่ต้องไม่มีกฎลบข้อไหนครอบ */
-const STUDIO_MUST_KEEP = ["studio-logo/"];
 
 async function main(): Promise<void> {
   const share = r2BucketName("SHARE_BUCKET");
@@ -44,10 +41,6 @@ async function main(): Promise<void> {
     `✅ ${share}: ลบการ์ดแชร์อายุเกิน ${SHARE_RETENTION_DAYS} วันทั้ง bucket` +
       ` (${res.created.length ? "ตั้งใหม่" : res.updated.length ? "แก้แล้ว" : "ตรงอยู่แล้ว"})`,
   );
-
-  const studio = r2BucketName("STUDIO_BUCKET");
-  await ensureR2ExpireRules(studio, [], { mustKeep: STUDIO_MUST_KEEP });
-  console.log(`✅ ${studio}: ไม่มีกฎลบครอบ ${STUDIO_MUST_KEEP.join(", ")} (โลโก้แม่หมออยู่ถาวร)`);
 }
 
 main().catch((err) => {

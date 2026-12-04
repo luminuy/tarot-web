@@ -544,7 +544,7 @@ Google หมดตั้งแต่ก่อนเริ่มรอบนี�
 
 - **ตาราง "ระดับ Low — หนี้เล็ก ๆ (ตรวจ 2026-09-04)"** (บันทึกตอนยังเปิดอยู่)
   - เรื่อง: `MarketplaceReaderNavIcon` และหน้า `/readers/[id]` ยังไม่มี BreadcrumbList
-  - ไฟล์: [`src/app/readers/[id]/page.tsx`](../../src/app/%28th%29/readers/[id]/page.tsx)
+  - ไฟล์: `src/app/readers/[id]/page.tsx`
   - รายละเอียด: หน้าอื่นมีครบแล้ว (blog, spreads, cards) เหลือกลุ่ม readers
 
 ---
@@ -561,7 +561,7 @@ Google หมดตั้งแต่ก่อนเริ่มรอบนี�
 
 - **ตาราง "ระดับ Low — หนี้เล็ก ๆ (ตรวจ 2026-09-04)"** (บันทึกตอนยังเปิดอยู่)
   - เรื่อง: หน้าแผงคิวแม่หมอและหน้าสถานะคิว poll ทุก 4-5 วินาทีโดยไม่ดู `document.visibilityState`
-  - ไฟล์: [`readers/console`](../../src/app/%28th%29/readers/console/page.tsx) · [`readers/queue/[id]`](../../src/app/%28th%29/readers/queue/[id]/page.tsx)
+  - ไฟล์: `readers/console` · `readers/queue/[id]`
   - รายละเอียด: แท็บที่เปิดค้างไว้เบื้องหลังจะยิง D1 ทั้งวัน — ควรหยุด poll เมื่อแท็บถูกซ่อน
 
 ---

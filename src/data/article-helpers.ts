@@ -59,6 +59,6 @@ export function getArticleAuthor(
   localeOrIsEnglish: string | boolean,
 ): string {
   const isEnglish = typeof localeOrIsEnglish === "boolean" ? localeOrIsEnglish : localeOrIsEnglish === "en";
-  if (isEnglish) return article.authorEn || "SeerTarot Oracle Sanctuary";
+  if (isEnglish) return article.authorEn || "SeerTarot Team";
   return article.author;
 }

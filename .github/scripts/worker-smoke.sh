@@ -6,7 +6,7 @@
 #   Worker ล้ม (เช่น INC-0285: ทุกเส้น Next ตอบ 1101) หน้าแรกจึงยังตอบ 200 ปกติ — เช็กหน้าแรกไม่เห็นอาการนี้
 #
 # ยิงสองเส้นที่ "ต้องผ่าน Worker" เท่านั้น (อยู่ใน `run_worker_first` ของ wrangler.jsonc):
-#   1. GET  /readers                     ➔ หน้าที่ Next เรนเดอร์ ต้อง 200
+#   1. GET  /reset-password                     ➔ หน้าที่ Next เรนเดอร์ ต้อง 200
 #   2. POST /api/cron/daily-digest       ➔ ไม่แนบ Bearer ต้องได้ 401/403 (route fail-closed ตอบจากโค้ดจริง)
 #      Worker ล้ม = 5xx/1101/ต่อไม่ติด จึงแยกออกจาก "ตอบปฏิเสธถูกต้อง" ได้ชัด
 #
@@ -27,9 +27,9 @@ probe() {
 }
 
 for i in $(seq 1 "$TRIES"); do
-  readers="$(probe GET /readers)"
+  readers="$(probe GET /reset-password)"
   cron="$(probe POST /api/cron/daily-digest)"
-  echo "ครั้งที่ ${i}/${TRIES}: GET /readers = ${readers} · POST /api/cron/daily-digest (ไม่มี Bearer) = ${cron}"
+  echo "ครั้งที่ ${i}/${TRIES}: GET /reset-password = ${readers} · POST /api/cron/daily-digest (ไม่มี Bearer) = ${cron}"
   if [ "$readers" = "200" ] && { [ "$cron" = "401" ] || [ "$cron" = "403" ]; }; then
     echo "ผ่าน — Worker ตอบจากโค้ดจริงทั้งหน้าและ API"
     exit 0
@@ -37,5 +37,5 @@ for i in $(seq 1 "$TRIES"); do
   if [ "$i" -lt "$TRIES" ]; then sleep "$WAIT"; fi
 done
 
-echo "::error::Worker ไม่ผ่านด่านหลัง deploy — /readers ต้อง 200 และ /api/cron/daily-digest (ไม่มี Bearer) ต้อง 401/403 (ครั้งสุดท้าย: ${readers} · ${cron})"
+echo "::error::Worker ไม่ผ่านด่านหลัง deploy — /reset-password ต้อง 200 และ /api/cron/daily-digest (ไม่มี Bearer) ต้อง 401/403 (ครั้งสุดท้าย: ${readers} · ${cron})"
 exit 1

@@ -9150,7 +9150,7 @@ R2 Lifecycle (ข้อ 11 — ตั้งใน R2 Settings)
      - `OG_IMAGE_BLOCK` ใน [`src/lib/config/site.ts`](../../../src/lib/config/site.ts)
      - `useDictionary` ใน [`src/lib/i18n/context.tsx`](../../../src/lib/i18n/context.tsx)
      - `getServerDictionary`, `getDictionary` ใน `src/lib/i18n/server.ts`
-     - `setReaderStatus`, `recordAdminAudit` ใน [`src/lib/marketplace/readers.repo.ts`](../../../src/lib/marketplace/readers.repo.ts)
+     - `setReaderStatus`, `recordAdminAudit` ใน `src/lib/marketplace/readers.repo.ts`
      - `kvIncr` ใน [`src/lib/platform/kv-store.ts`](../../../src/lib/platform/kv-store.ts)
      - `getAiDisclosure` ใน [`src/lib/safety/guardrails.ts`](../../../src/lib/safety/guardrails.ts)
      - `FollowUpSchema` ใน [`src/lib/schema/reading.ts`](../../../src/lib/schema/reading.ts)

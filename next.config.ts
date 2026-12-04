@@ -1,11 +1,7 @@
 import type { NextConfig } from "next";
 
 import { ALTERNATE_HOSTS, CANONICAL_ORIGIN } from "./src/lib/config/canonical-host";
-import {
-  CALL_PAGE_PERMISSIONS_POLICY,
-  CALL_PAGE_SOURCES,
-  SECURITY_HEADERS,
-} from "./src/lib/config/security-headers";
+import { SECURITY_HEADERS } from "./src/lib/config/security-headers";
 
 /**
  * โฮสต์ `*.workers.dev` ของ Worker ตัวจริง (ไม่ใช่ alternate host ของโดเมนหลัก — ไม่ผ่านไฟล์ canonical-host)
@@ -19,7 +15,7 @@ const nextConfig: NextConfig = {
   compress: true,
   /*
    * บอตที่ได้ metadata แบบ "ไม่สตรีม" (อยู่ใน <head> ตั้งแต่ไบต์แรก) — ค่าเริ่มต้นของ Next + Googlebot
-   * B3-09: ค่าเริ่มต้นไม่รวม Googlebot ➔ หน้า Next แบบ dynamic (`/s/<id>` · `/readers/*`) ส่ง `robots noindex`/og
+   * B3-09: ค่าเริ่มต้นไม่รวม Googlebot ➔ หน้า Next แบบ dynamic (`/s/<id>`) ส่ง `robots noindex`/og
    * ไว้ใน <body> ต้องรอ JS ย้ายเข้า head · หน้าเหล่านี้อ่านข้อมูลเร็วอยู่แล้ว การรอ metadata ก่อนส่งไม่เสียอะไร
    */
   htmlLimitedBots:
@@ -145,7 +141,7 @@ const nextConfig: NextConfig = {
        *
        * ยกเว้น `/api/cron/*` เท่านั้น — ตัวจับเวลาใน `.github/workflows/*.yml` ยิงเข้าโฮสต์นี้โดยตั้งใจ
        * (Bot Fight Mode ของโซนท้าทาย IP ของ GitHub · INC-0142) และทุกเส้นนั้นตรวจ Bearer `CRON_SECRET` เองแบบ fail-closed
-       * หน้าเว็บ (`/readers` ฯลฯ) ไม่เกี่ยว: ใช้เป็นจุดยืนยันว่า Worker ยังรันได้ในด่านหลัง deploy (`.github/scripts/worker-smoke.sh`)
+       * หน้าเว็บ (`/reset-password` ฯลฯ) ไม่เกี่ยว: ใช้เป็นจุดยืนยันว่า Worker ยังรันได้ในด่านหลัง deploy (`.github/scripts/worker-smoke.sh`)
        *
        * โฮสต์ preview (`tarot-web-preview.*`) ไม่เข้าเงื่อนไข — ชื่อ Worker ต่างกัน จึงยังทดลอง API บน preview ได้
        * ⚠️ `has` ต้องตามหลัง `source` ทันที — ด่าน test-worker-first-routes แยกกฎผูกโฮสต์ออกจากกฎ path ด้วยรูปนี้
@@ -168,11 +164,6 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: SECURITY_HEADERS,
       },
-      // 📹 วิดีโอคอลแม่หมอ: เปิดกล้อง/ไมค์เฉพาะสองหน้านี้ (ค่าที่ประกาศทีหลังชนะชุดกลางด้านบน)
-      ...CALL_PAGE_SOURCES.map((source) => ({
-        source,
-        headers: [{ key: "Permissions-Policy", value: CALL_PAGE_PERMISSIONS_POLICY }],
-      })),
       {
         source: "/robots.txt",
         headers: [
@@ -234,25 +225,6 @@ const nextConfig: NextConfig = {
              * (ถ้าวันหนึ่งถอดการอ่านคุกกี้ออก ค่อยเปลี่ยนเป็น s-maxage ยาว ๆ ได้ทันที)
              */
             value: "private, max-age=0, must-revalidate",
-          },
-        ],
-      },
-      {
-        // ไดเรกทอรีแม่หมอเป็นข้อมูลสาธารณะล้วน ไม่อ่านคุกกี้/เซสชันเลย → แคชที่ขอบได้จริง
-        source: "/readers",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=0, s-maxage=300, stale-while-revalidate=3600",
-          },
-        ],
-      },
-      {
-        source: "/readers/:id",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=0, s-maxage=300, stale-while-revalidate=3600",
           },
         ],
       },

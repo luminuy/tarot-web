@@ -5,7 +5,7 @@ run-name: "🩺 Uptime ${{ github.event_name == 'workflow_dispatch' && format('(
 # ------------------------------------------------------------------------------
 # ทุก 10 นาทียิง 4 จุด แต่ละจุดลองซ้ำได้ 3 ครั้ง (ห่าง 20 วินาที) ก่อนนับว่าล่ม
 #   1. หน้าแรก `/`                    — หน้า Astro (ไฟล์นิ่ง)
-#   2. `/readers`                     — หน้าที่ Worker เรนเดอร์ (ล่มพร้อม /api ใน INC-0285)
+#   2. `/reset-password`              — หน้าที่ Worker เรนเดอร์ (ล่มพร้อม /api ใน INC-0285)
 #   3. `POST /api/cron/daily-digest`  — API ของ Next ไม่แนบ Bearer ต้องได้ 401/403 (route fail-closed ตอบจากโค้ดจริง · ไม่ส่งอีเมล)
 #      ใช้เส้น cron เพราะ `/api/*` อื่นบน workers.dev ถูกส่งกลับโดเมนหลักแล้ว (A10-07 · #706) · แบบเดียวกับ worker-smoke.sh
 #   4. โดเมนหลัก seertarot.net        — DNS · โซน · ใบรับรอง (200 หรือ 403 หน้า challenge ถือว่าขอบยังอยู่)
@@ -61,7 +61,7 @@ jobs:
           }
 
           check "หน้าแรก" "$WORKER/" "200" ""
-          check "หน้ารวมแม่หมอ (Worker เรนเดอร์)" "$WORKER/readers" "200" ""
+          check "หน้าตั้งรหัสผ่านใหม่ (Worker เรนเดอร์)" "$WORKER/reset-password" "200" ""
           check "API (Next · ไม่มีรหัสต้องถูกปฏิเสธ)" "$WORKER/api/cron/daily-digest" "401|403" "" "POST"
           check "โดเมนหลัก seertarot.net" "https://seertarot.net/" "200|403" ""
 

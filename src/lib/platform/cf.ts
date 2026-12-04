@@ -252,16 +252,6 @@ function setDatasetForTests(binding: string, dataset: AppAnalyticsDataset | null
   else cachedDatasets.set(binding, dataset);
 }
 
-/** Analytics Engine dataset สถิติวิดีโอคอล (`env.CALL_METRICS`) */
-export function getCallMetricsDataset(): Promise<AppAnalyticsDataset | null> {
-  return getAnalyticsDataset("CALL_METRICS");
-}
-
-/** ชุดทดสอบเท่านั้น — ใส่ dataset ในหน่วยความจำแทนของจริง */
-export function setCallMetricsForTests(dataset: AppAnalyticsDataset | null | undefined): void {
-  setDatasetForTests("CALL_METRICS", dataset);
-}
-
 /** Analytics Engine dataset INP ผู้ใช้จริง (`env.RUM_METRICS` · `src/lib/observability/inp-metrics.ts`) */
 export function getRumMetricsDataset(): Promise<AppAnalyticsDataset | null> {
   return getAnalyticsDataset("RUM_METRICS");
@@ -293,10 +283,9 @@ export interface AppR2Bucket {
 /**
  * R2 bucket ที่ Worker ผูกไว้ (ชื่อ binding ต้องตรง `r2_buckets` ใน wrangler.jsonc)
  * - `SHARE_BUCKET` (`seertarot-share`) — ภาพการ์ดแชร์ · ลบเองทั้ง bucket เมื่อครบ 90 วัน
- * - `STUDIO_BUCKET` (`seertarot-studio`) — โลโก้สตูดิโอแม่หมอ · เก็บถาวร ห้ามมีกฎลบอัตโนมัติ
- * แยก bucket ตามอายุข้อมูล (2026-10-26) — เดิมโลโก้อยู่ bucket การ์ดแชร์ ต้องตั้งกฎลบหลบ prefix 16 ข้อ
+ * (`STUDIO_BUCKET` โลโก้ Reader Studio ถอดพร้อมระบบ 2026-12-04)
  */
-type R2BindingName = "SHARE_BUCKET" | "STUDIO_BUCKET";
+type R2BindingName = "SHARE_BUCKET";
 const cachedBuckets = new Map<R2BindingName, AppR2Bucket | null>();
 
 async function getR2Bucket(name: R2BindingName): Promise<AppR2Bucket | null> {
@@ -327,19 +316,9 @@ export function getShareBucket(): Promise<AppR2Bucket | null> {
   return getR2Bucket("SHARE_BUCKET");
 }
 
-/** คืน R2 bucket สำหรับโลโก้สตูดิโอแม่หมอ (`env.STUDIO_BUCKET`) · ไม่มี binding → `null` เหมือนกัน */
-export function getStudioBucket(): Promise<AppR2Bucket | null> {
-  return getR2Bucket("STUDIO_BUCKET");
-}
-
 /** ชุดทดสอบเท่านั้น — ใส่ bucket ในหน่วยความจำแทน R2 (`undefined` = กลับไปหา binding จริงรอบถัดไป) */
 export function setShareBucketForTests(bucket: AppR2Bucket | null | undefined): void {
   setBucketForTests("SHARE_BUCKET", bucket);
-}
-
-/** ชุดทดสอบเท่านั้น — เหมือน `setShareBucketForTests` แต่เป็น bucket โลโก้แม่หมอ */
-export function setStudioBucketForTests(bucket: AppR2Bucket | null | undefined): void {
-  setBucketForTests("STUDIO_BUCKET", bucket);
 }
 
 /**

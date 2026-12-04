@@ -17,12 +17,10 @@
 
 | งาน | หัวข้อ | ไม่ทำแล้วเป็นอย่างไร |
 | :--- | :--- | :--- |
-| ตั้ง TURN ของ Cloudflare Realtime (วิดีโอคอลแม่หมอ) | 6 | ปุ่มวิดีโอคอลไม่โผล่ · ลูกค้ายังคุยทาง LINE ได้ — บันทึก 2026-10-02 ว่ายังไม่ตั้ง · ตรวจจาก repo ไม่ได้ |
 | ตั้งแจ้งเตือนค่าใช้จ่าย Cloudflare | 7 | ไม่รู้ตัวเมื่อบิลพุ่ง (เคยเกิดกับ KV Storage · INC-0287) — บันทึก 2026-10-19 ว่ายังไม่ตั้ง · ตรวจจาก repo ไม่ได้ |
 | เพิ่ม event `charge.refunded` ใน Stripe webhook | 3 | คืนเงินในแดชบอร์ด Stripe แล้วเว็บไม่หักรอบ/ยกเลิกนัดให้เอง — ตรวจจาก repo ไม่ได้ |
 | ตั้ง spend limit $40 ใน Claude Console (คีย์ `ANTHROPIC_API_KEY` ตั้งแล้ว 2026-10-28) · กดตรวจที่ `/admin` แท็บสุขภาพ AI ว่าแถว claude ผ่าน | 1.3 | ไม่ตั้ง limit = ใช้เกินเครดิตฟรีแล้วอาจโดนเก็บเงิน · แถว claude ไม่ผ่าน = ทุกเส้นไหลไป Groq/Gemini |
 | คีย์ผู้ตัดสิน AI แยก (`JUDGE_GEMINI_API_KEY` / `JUDGE_GROQ_API_KEY`) ใน GitHub | 2.4 | `ai:judge` ใช้คีย์ของเว็บและแย่งโควตากับผู้ใช้ |
-| เปิด Reader Studio | 5 | สตูดิโอแม่หมอและลิงก์ `/r/*` ตอบ 404 (ตั้งใจ จนกว่าทนายรับรอง) |
 | ย้าย `routes` เข้า `wrangler.jsonc` | 8 | ย้ายบัญชี/สร้าง Worker ใหม่แล้วต้องจำเองว่าผูกโดเมนอะไร |
 | ลดบทบาท `seertarot-gsc@…` ใน GA4 จาก "ผู้ดูแลระบบ" เหลือ **"ผู้ดู"** (เพิ่มแล้ว 2026-11-03 · รายงานรันผ่านแล้ว) | 2.3 | กุญแจ Service Account อยู่ใน GitHub secrets — ถ้ากุญแจรั่ว คนที่ได้ไปจะแก้การตั้งค่า/ผู้ใช้ของ GA4 ได้ทั้งพร็อพเพอร์ตี้ · รายงานใช้แค่สิทธิ์อ่าน |
 
@@ -63,13 +61,12 @@
 
 | ชื่อ | ใช้ทำอะไร | ไม่ตั้งแล้ว | สถานะ |
 | :--- | :--- | :--- | :--- |
-| `ANTHROPIC_API_KEY` | ตัวหลักของทุกเส้น AI ยกเว้นถามกลับก่อนสับไพ่และ Reader Studio (ตารางรุ่นต่อเส้นอยู่หัวไฟล์ `src/lib/ai/claude.ts`) · คำอ่าน/แชท/อ่านอีกมุม: 1-3 ใบ `claude-haiku-5-5` · 4 ใบขึ้นไป `claude-sonnet-5-5` · ผังดวงและสมุดดวง: `claude-sonnet-5-5` — ตั้งใน **GitHub secrets** แล้ว `deploy.yml` ขั้น "🤖 Sync Claude key to Worker" ตั้งเป็น secret ของ Worker ให้ (`wrangler secret put`) · ใช้เครดิต API ที่มากับ Team plan เดือนละ $40 ควรตั้ง spend limit ใน Console | ข้ามไป Groq | ตั้งใน GitHub แล้ว (เจ้าของยืนยัน 2026-10-28) · ตรวจว่าใช้ได้ที่ `/admin` แท็บสุขภาพ AI |
+| `ANTHROPIC_API_KEY` | ตัวหลักของทุกเส้น AI ยกเว้นถามกลับก่อนสับไพ่ (ตารางรุ่นต่อเส้นอยู่หัวไฟล์ `src/lib/ai/claude.ts`) · คำอ่าน/แชท/อ่านอีกมุม: 1-3 ใบ `claude-haiku-5-5` · 4 ใบขึ้นไป `claude-sonnet-5-5` · ผังดวงและสมุดดวง: `claude-sonnet-5-5` — ตั้งใน **GitHub secrets** แล้ว `deploy.yml` ขั้น "🤖 Sync Claude key to Worker" ตั้งเป็น secret ของ Worker ให้ (`wrangler secret put`) · ใช้เครดิต API ที่มากับ Team plan เดือนละ $40 ควรตั้ง spend limit ใน Console | ข้ามไป Groq | ตั้งใน GitHub แล้ว (เจ้าของยืนยัน 2026-10-28) · ตรวจว่าใช้ได้ที่ `/admin` แท็บสุขภาพ AI |
 | `GROQ_API_KEY` | คำอ่านชั้นสอง (รายชื่อโมเดลใน `WORKING_GROQ_MODELS` ของ `src/lib/ai/groq.ts`) | ข้ามไป Gemini | ส่งผ่าน `deploy.yml` · ตรวจจาก repo ไม่ได้ — ดูหมายเหตุ |
 | `GEMINI_API_KEY` (หรือ `GOOGLE_API_KEY`) | คำอ่านชั้นสาม · สรุปรายเดือน | ข้ามไป OpenRouter | ส่งผ่าน `deploy.yml` · ตรวจจาก repo ไม่ได้ — ดูหมายเหตุ |
 | `OPENROUTER_API_KEY` | คำอ่านชั้นสี่ — **ใช้เฉพาะโมเดล `:free`** ห้ามเติมเครดิต | ข้ามไปคำอ่านสำรองออฟไลน์ | ส่งผ่าน `deploy.yml` · บันทึกว่าตั้งใน GitHub แล้ว (2026-09-23) |
 | `CF_AI_GATEWAY_ACCOUNT_ID` · `CF_AI_GATEWAY_ID` | ส่งทุกการเรียก AI ผ่าน AI Gateway (log ค่าใช้จ่าย/latency) | ยิงตรงไปผู้ให้บริการ | บันทึกว่าตั้งแล้ว (2026-09-03) |
 | `CF_AI_GATEWAY_TOKEN` | ใช้เมื่อเปิด Authenticated Gateway | — | ไม่ตั้ง (ตั้งใจ · gateway เป็นแบบไม่ยืนยันตัว) |
-| `STUDIO_AI_PAID_TIER` | `1` = ยืนยันว่า Gemini เป็นแบบเสียเงิน (เปิดตัวช่วย AI ในสตูดิโอ) | ตัวช่วยประกอบร่างจากโน้ตแม่หมอโดยไม่ส่ง AI | รอเจ้าของ (หัวข้อ 5) |
 | `RELATIONS_IN_PROMPT` | `1` = ส่งความสัมพันธ์ระหว่างไพ่เข้า prompt | ไม่ส่ง | ไม่ตั้ง (รอผล `ai:judge`) |
 
 > ⚠️ ตัวแปรในขั้น `npm run deploy` ของ `deploy.yml` มีผลแค่ตอนบิลด์ ไม่ถึง Worker ตอนรัน (พิสูจน์ 2026-10-28) — คีย์ที่โค้ดอ่านตอนรันต้องเป็น secret ของ Worker: ตั้งเองด้วย `npx wrangler secret put` หรือมีขั้น sync แบบ Stripe/Claude ใน `deploy.yml` (INC-0152)
@@ -81,9 +78,8 @@
 | :--- | :--- | :--- |
 | `AI_DAILY_CALL_CAP` | 2000 | เพดานเรียก AI รวมทั้งระบบต่อวัน (`src/lib/security/ai-budget.ts`) |
 | `GUEST_IP_DAILY_READS` · `GUEST_SUBNET_DAILY_READS` | 5 · 20 | ผู้เยี่ยมชมต่อ IP / ซับเน็ต |
-| `AI_GUEST_DAILY_TOKENS` · `AI_MEMBER_DAILY_TOKENS` · `AI_PAID_DAILY_TOKENS` · `AI_READER_DAILY_TOKENS` | 60000 · 300000 · 1500000 · 800000 | โทเคน AI ต่อคนต่อวัน (`src/lib/security/cost-ledger.ts`) |
+| `AI_GUEST_DAILY_TOKENS` · `AI_MEMBER_DAILY_TOKENS` · `AI_PAID_DAILY_TOKENS` | 60000 · 300000 · 1500000 | โทเคน AI ต่อคนต่อวัน (`src/lib/security/cost-ledger.ts`) |
 | `SEARCH_DAILY_CAP` | 1500 | ค้นหาเชิงความหมายรวมต่อวัน (`/api/search`) |
-| `STUDIO_DRAFTS_PER_DAY` · `STUDIO_PRO_DRAFTS_PER_DAY` | 40 · 300 | ร่างคำอ่านด้วย AI ของแม่หมอต่อวัน (ปกติ · ผู้ถือแพ็กเกจ) |
 
 ### 1.5 การจ่ายเงิน (Stripe)
 
@@ -102,15 +98,13 @@
 | :--- | :--- | :--- | :--- |
 | `CRON_SECRET` | Bearer ของ `/api/cron/*` — ต้องตั้ง **ค่าเดียวกัน** ทั้งบน Worker และ GitHub | ทุกเส้น cron ตอบ 401 (fail-closed) | ยืนยันจาก Actions (Daily Digest สำเร็จ 2026-10-26) |
 | `VAPID_PUBLIC_KEY` · `VAPID_PRIVATE_KEY` · `VAPID_SUBJECT` | Web Push | ปุ่ม "เปิดการเตือน" ถูกซ่อน (`/api/push/public-key` ตอบ `enabled: false`) | ยืนยันจาก Actions (`setup-vapid.yml` 2026-10-07) |
-| `CLOUDFLARE_TURN_KEY_ID` · `CLOUDFLARE_TURN_KEY_API_TOKEN` | วิดีโอคอลแม่หมอ | ไม่มีปุ่มวิดีโอคอล | รอเจ้าของ (หัวข้อ 6) |
-| `READER_STUDIO_ENABLED` · `STUDIO_VIEW_SECRET` | เปิดสตูดิโอแม่หมอ · กุญแจลิงก์ `/r/*` | สตูดิโอและ `/r/*` ตอบ 404 · ใช้ `TAROT_SESSION_SECRET` แทน | ไม่ตั้ง (ตั้งใจ · หัวข้อ 5) |
 | `UPSTASH_REDIS_REST_URL` · `UPSTASH_REDIS_REST_TOKEN` | ตัวนับ/เซสชันเปิดไพ่แบบ atomic (`src/lib/platform/redis.ts`) | ใช้ KV แทน | ตรวจจาก repo ไม่ได้ — ดู `/admin` ➔ สุขภาพระบบ |
 | `APP_MIN_VERSION` · `APP_LATEST_VERSION` | เวอร์ชันแอปมือถือที่ `/api/config/app` บอก | ค่าว่าง | ไม่ตั้ง (แอปยังไม่ขึ้นสโตร์) |
 | `GA_MEASUREMENT_ID` / `GA_ID` · `META_PIXEL_ID` · `GOOGLE_ADS_ID` / `AW_CONVERSION_ID` | ทางสำรองตอนรันของ `/api/config/analytics` | — | ไม่ใช้ (ดูหัวข้อ 2.2) |
 
 ### 1.7 `vars` ใน `wrangler.jsonc` (ไม่ใช่ความลับ · ห้ามตั้งชื่อซ้ำเป็น secret — ชื่อชนกันแล้ว deploy ล้ม)
 
-`NODE_ENV` · `NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT` · `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` · `STUDIO_PRO_PRICE_THB` (ราคาตั้งต้นแพ็กเกจ AI ช่วยเขียน 30 วัน — ปกติแก้ที่แผงแอดมิน แท็บ "แม่หมอพาร์ทเนอร์" ➔ ราคา AI ช่วยเขียน)
+`NODE_ENV` · `NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT` · `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`
 
 ค่าสำหรับเครื่องพัฒนาเท่านั้น: `AUTH_SECRET_DEV` · `TAROT_SESSION_SECRET_DEV` (ดู [`LOCAL_SETUP.md`](LOCAL_SETUP.md))
 
@@ -203,42 +197,22 @@ npx wrangler secret put ADMIN_REPORT_TOKEN  # 1) Worker
 
 ---
 
-## 5. Reader Studio — ปิดไว้จนกว่าทนายรับรอง
+## 5–6. Reader Studio และวิดีโอคอลแม่หมอ — ถอดทั้งระบบแล้ว (2026-12-04)
 
-ไม่ตั้ง `READER_STUDIO_ENABLED` = สตูดิโอแม่หมอและลิงก์ `/r/*` ตอบ 404 (ตั้งใจ)
+ระบบปรึกษาแม่หมอและ Reader Studio ถูกถอดออกจากโค้ด (WORK_LOG รอบ 364) ไม่ต้องตั้งอะไรเพิ่ม
 
-ลำดับก่อนเปิด:
-1. ทนายความไทยรับรอง [`legal/READER_STUDIO_DPA_DRAFT.md`](legal/READER_STUDIO_DPA_DRAFT.md) และ [`legal/READER_TERMS_DRAFT.md`](legal/READER_TERMS_DRAFT.md) (รุ่นร่างดูที่หัวแต่ละไฟล์) ➔ ตัดคำว่า `draft-` ออกจาก `STUDIO_DPA_VERSION` ใน `src/lib/studio/dpa.ts` (ด่านตรวจว่า `STUDIO_DPA_POINTS_TH` ตรงกับภาคผนวก)
-2. เติมตัวตนผู้ให้บริการ (ชื่อ · ที่อยู่ · เลขผู้เสียภาษี) ในสัญญาทั้งสองฉบับและประกาศความเป็นส่วนตัว — ต้องทำก่อนรับแม่หมอภายนอกคนแรก
-3. ทำหน้าอ่านข้อตกลงฉบับเต็มจากหน้ายอมรับ (B-7) และหน้ายอมรับเงื่อนไขในแผงแม่หมอ
-4. เปิดยืนยันตัวตนสองขั้นในบัญชี Cloudflare · GitHub · Google AI Studio · Stripe
-5. DPA กับ Cloudflare: ข้อกำหนด Self-Serve ครอบเฉพาะข้อมูล EU/UK และ CCPA — ขอทำ DPA ตาม https://www.cloudflare.com/cloudflare-customer-dpa/ แล้วจดวันที่ในภาคผนวก 3 ของร่าง DPA
-6. (ถ้าจะเปิดตัวช่วย AI) ผูกบัญชีเรียกเก็บเงินกับโปรเจกต์ Google Cloud ที่ออก `GEMINI_API_KEY` ให้เป็น Active แล้วตั้ง `STUDIO_AI_PAID_TIER=1` — Gemini แบบฟรีนำข้อมูลไปใช้พัฒนาผลิตภัณฑ์ ขัดข้อตกลงข้อ 7
-7. ตั้ง secret:
-   ```bash
-   npx wrangler secret put STUDIO_VIEW_SECRET     # openssl rand -base64 48
-   npx wrangler secret put READER_STUDIO_ENABLED  # 1
-   ```
+เก็บกวาดได้ถ้าต้องการ (ไม่ทำก็ไม่เสียหาย): ลบ secret ของ Worker ที่ไม่มีโค้ดอ่านแล้ว
+`READER_STUDIO_ENABLED` · `STUDIO_VIEW_SECRET` · `STUDIO_AI_PAID_TIER` · `CLOUDFLARE_TURN_KEY_ID` · `CLOUDFLARE_TURN_KEY_API_TOKEN`
 
-แพ็กเกจ AI ช่วยเขียน 30 วัน (จ่ายครั้งเดียว): ราคาเฉพาะแม่หมอ ➔ ราคากลางที่แอดมินตั้ง ➔ `STUDIO_PRO_PRICE_THB` ใน `wrangler.jsonc` · ใช้ webhook Stripe เส้นเดิม · ปุ่มซื้อโผล่เมื่อสตูดิโอเปิดเท่านั้น
-
----
-
-## 6. วิดีโอคอลแม่หมอ — Cloudflare Realtime TURN
-
-1. Cloudflare Dashboard ➔ Realtime ➔ TURN Server ➔ Create
-2. คัดลอก Turn Token ID และ API Token (API Token เห็นครั้งเดียว)
-3. `npx wrangler secret put CLOUDFLARE_TURN_KEY_ID` และ `npx wrangler secret put CLOUDFLARE_TURN_KEY_API_TOKEN`
-4. ตรวจ: เรียกคิวในแผงแม่หมอ ➔ ต้องเห็นปุ่ม "เข้าห้องวิดีโอ" และหน้าคิวลูกค้าต้องเห็นกล่องวิดีโอคอล
-
-ค่าใช้จ่าย: ฟรี 1,000 GB/เดือน (TURN + SFU รวมกัน) เกินคิด $0.05/GB · สถิติคุณภาพสาย: `npm run cf:call-stats` (token แยกที่มีสิทธิ์ Account · Account Analytics · Read)
+ที่ตั้งใจเก็บไว้: ตาราง D1 ของระบบแม่หมอ (ประวัติการจ่ายเงิน) และ bucket R2 `seertarot-studio`
+เงินค่าปรึกษาที่เข้ามาหลังถอดระบบ (ลูกค้าเปิดหน้าจ่ายค้างไว้) webhook บันทึกว่าจ่ายแล้วแต่ไม่มีบริการให้ ➔ ต้องคืนเงินเองใน Stripe
 
 ---
 
 ## 7. แจ้งเตือนค่าใช้จ่าย Cloudflare (Dashboard เท่านั้น · ฟรี)
 
 1. Manage Account ➔ Notifications ➔ Add ➔ **Usage Based Billing**
-2. ทำทีละบริการ: Workers KV Storage · Workers Standard Requests · Workers CPU ms · Realtime (TURN) · Workers Logs
+2. ทำทีละบริการ: Workers KV Storage · Workers Standard Requests · Workers CPU ms · Workers Logs
 3. เกณฑ์ = ใกล้เพดานโควตาฟรีของแต่ละตัว (เช่น KV Storage 0.8 GB · Realtime 800 GB) ➔ อีเมลเจ้าของ
 4. ยอดรายวันดูได้ที่ Billing ➔ Billable Usage
 
@@ -257,9 +231,9 @@ npx wrangler secret put ADMIN_REPORT_TOKEN  # 1) Worker
 | AI Gateway | AI ➔ AI Gateway | gateway แบบไม่ยืนยันตัว · ชื่อ gateway อยู่ใน secret `CF_AI_GATEWAY_ID` |
 | Email Routing | Email ➔ Email Routing | `support@` / `noreply@seertarot.net` ส่งต่อเข้าอีเมลเจ้าของ · Catch-all = Drop |
 | Vectorize index | Vectorize | `card-meanings` 1024 มิติ cosine · แก้ข้อมูลไพ่/บทความแล้วกด "สร้าง index ใหม่" ที่ `/admin` ➔ สุขภาพระบบ |
-| TURN · แจ้งเตือนค่าใช้จ่าย | ดูหัวข้อ 6 · 7 | |
+| แจ้งเตือนค่าใช้จ่าย | ดูหัวข้อ 7 | |
 
-ตั้งอัตโนมัติแล้ว ไม่ต้องทำมือ: migration ของ D1 (`deploy.yml`) · bucket R2 ทุกตัวใน `wrangler.jsonc` (`npm run cf:r2-buckets`) · กฎลบการ์ดแชร์ 90 วันทั้ง bucket `seertarot-share` (`npm run cf:r2-lifecycle` · โลโก้แม่หมอแยกไป `seertarot-studio` แล้ว ⛔ ห้ามตั้งกฎลบใน bucket นั้น) · bucket `seertarot-d1-backups` และกฎลบ 35 วัน (`d1-backup.yml`)
+ตั้งอัตโนมัติแล้ว ไม่ต้องทำมือ: migration ของ D1 (`deploy.yml`) · bucket R2 ทุกตัวใน `wrangler.jsonc` (`npm run cf:r2-buckets`) · กฎลบการ์ดแชร์ 90 วันทั้ง bucket `seertarot-share` (`npm run cf:r2-lifecycle` · bucket `seertarot-studio` โลโก้แม่หมอเก่ายังอยู่ในบัญชี ไม่ผูกกับ Worker แล้ว) · bucket `seertarot-d1-backups` และกฎลบ 35 วัน (`d1-backup.yml`)
 
 **ปิดหนี้ข้อนี้ถาวร** — ประกาศโดเมนใน `wrangler.jsonc`:
 

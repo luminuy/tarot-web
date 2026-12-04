@@ -406,12 +406,10 @@ export default function DailySummary({ day, onDayChange }: { day: string; onDayC
               )}
             </div>
             <div className="altar-card-porcelain space-y-3 p-5">
-              <SectionTitle title="หน้าคำถาม · สตูดิโอ · ความปลอดภัย AI" />
+              <SectionTitle title="หน้าคำถาม · ความปลอดภัย AI" />
               <KeyValueList
                 items={[
                   { label: "กด \"ถามเลย\" จากหน้าคำถาม", value: cur.reflection.questionAskNow },
-                  { label: "แม่หมอให้ AI เกลาคำอ่าน", value: cur.reflection.studioDraftAi },
-                  { label: "ขายแพ็กเกจ AI ช่วยเขียน", value: cur.reflection.studioPassGranted },
                 ]}
               />
               <KeyValueList

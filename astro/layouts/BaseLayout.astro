@@ -13,6 +13,7 @@ import {
   ROOT_DESCRIPTION,
   ROOT_KEYWORDS,
   ROOT_OPEN_GRAPH,
+  ROOT_ROBOTS,
   ROOT_SHARED_METADATA,
   ROOT_TITLE_DEFAULT,
   ROOT_TWITTER,
@@ -79,6 +80,7 @@ const imageCdnOrigin = getImageKitOrigin();
 const metaTags = renderMetadata(
   {
     ...ROOT_SHARED_METADATA,
+    robots: ROOT_ROBOTS[locale],
     description: ROOT_DESCRIPTION[locale],
     alternates: ROOT_ALTERNATES[locale],
     keywords: ROOT_KEYWORDS[locale],

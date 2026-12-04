@@ -403,7 +403,6 @@ async function runTests() {
     { name: "tts_stop", params: { persona_id: "warm" } },
     { name: "share_click", params: { platform: "facebook", spread_id: "daily" } },
     { name: "provably_fair_verify", params: { action: "open_modal" } },
-    { name: "reader_consult_click", params: { source: "stream_end" } },
     { name: "card_detail_view", params: { card_id: "major-00", card_name: "The Fool" } },
     { name: "card_search", params: { query_len: 9 } },
     { name: "blog_read", params: { slug: "tarot-guide", title: "คู่มือทาโรต์" } },
@@ -415,7 +414,7 @@ async function runTests() {
     },
   ];
 
-  check("All 21 event schemas pass TypeScript runtime contract", sampleEvents.length === 21);
+  check("All 20 event schemas pass TypeScript runtime contract", sampleEvents.length === 20);
 
   /*
    * 🃏 spread_card_tap (เจ้าของ 2026-10-26 ตอบคำถามเปิดข้อ 2 ของแผน UI_2_0_SPREADS "นับว่าคนแตะไพ่ผังใบไหน")

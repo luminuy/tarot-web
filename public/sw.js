@@ -110,15 +110,6 @@ self.addEventListener("fetch", (event) => {
     url.pathname.startsWith("/api/") ||
     url.pathname.startsWith("/admin") ||
     url.pathname.startsWith("/account") ||
-    url.pathname.startsWith("/readers/console") ||
-    url.pathname.startsWith("/readers/queue") ||
-    // ลิงก์ห้องส่วนตัวที่แม่หมอส่งให้ — มีรหัสห้องใน URL ห้ามเก็บลง Cache Storage (แบบเดียวกับ A4-14)
-    url.pathname.startsWith("/readers/room") ||
-    // สตูดิโอแม่หมอ — เปิดครั้งแรกมีโทเคนเข้าแผงอยู่ใน URL (A5-01)
-    url.pathname.startsWith("/readers/studio") ||
-    // ลิงก์คำอ่านส่วนตัวของลูกค้า — โทเคนอยู่ใน path และหน้าต้องตรวจรหัส/หมดอายุ/เพิกถอนทุกครั้งที่เปิด (A5-01)
-    // ใช้ "/r/" มีขีดปิด ไม่ไปจับ /readers หรือ /reading
-    url.pathname.startsWith("/r/") ||
     // หน้าที่มีความลับอยู่ใน URL (token ตั้งรหัสผ่านใหม่) — ห้ามเก็บลง Cache Storage ของเครื่อง (A4-14)
     url.pathname.startsWith("/reset-password") ||
     url.pathname.startsWith("/en/reset-password") ||

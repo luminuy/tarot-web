@@ -70,10 +70,6 @@
       //    ใส่กลับเมื่อไร = Worker จะขโมยเส้นนั้นคืนจากไฟล์ static ที่ขอบทันที
       "/admin",
       "/admin/*",
-      "/readers",
-      "/readers/*",
-      // ลิงก์คำอ่านส่วนตัวที่แม่หมอส่งให้ลูกค้า (Reader Studio · REFLECTION_JOURNAL_PLAN 1.13)
-      "/r/*",
       "/reset-password",
       "/s/*",
       "/tester",
@@ -124,7 +120,7 @@
   // แยก bucket ตามอายุข้อมูล (2026-10-26) — กฎลบอัตโนมัติของ R2 กรองได้แค่ prefix จึงห้ามปนของชั่วคราวกับของถาวร
   // - `SHARE_BUCKET` (`seertarot-share`): ภาพการ์ดแชร์ที่ผู้ใช้สร้างเอง (client canvas) → OG image ให้ลิงก์แชร์
   //   ลบเองทั้ง bucket เมื่อครบ 90 วัน (PDPA) — deploy.yml ตั้งกฎทุกรอบ (scripts/cf-r2-lifecycle.ts)
-  // - `STUDIO_BUCKET` (`seertarot-studio`): โลโก้สตูดิโอแม่หมอ (`studio-logo/`) — เก็บถาวร ห้ามมีกฎลบ (สคริปต์เดียวกันตรวจ)
+  // (`STUDIO_BUCKET` โลโก้ Reader Studio ถอด binding พร้อมระบบ 2026-12-04 · bucket `seertarot-studio` ยังอยู่ในบัญชี ไม่ได้ลบ)
   // bucket ใหม่ต้องมีอยู่ก่อน `wrangler deploy` (wrangler validate) — deploy.yml สร้างให้ก่อนด้วย `npm run cf:r2-buckets`
   // schema: RawConfig.r2_buckets = [{ binding, bucket_name }] (ตรวจ config-schema.json — INC-0034)
   // ⚠️ wrangler validate bucket ผ่าน R2 API ตอน deploy → `CLOUDFLARE_API_TOKEN` ใน CI
@@ -133,22 +129,13 @@
     {
       "binding": "SHARE_BUCKET",
       "bucket_name": "seertarot-share"
-    },
-    {
-      "binding": "STUDIO_BUCKET",
-      "bucket_name": "seertarot-studio"
     }
   ],
 
   // ── Analytics Engine (Workers Paid รวม 10M จุดข้อมูล/เดือน) ──────────────────
-  // สถิติความเสถียรวิดีโอคอลแม่หมอ — 1 จุดต่อผู้ร่วมสายต่อสาย (src/lib/marketplace/call-metrics.ts)
-  // ไม่มีข้อมูลส่วนตัว: บทบาท · ผลลัพธ์ · ชนิดเครื่อง · ตัวเลขเวลา/จำนวนครั้ง · อ่านผลด้วย `npm run cf:call-stats`
   // dataset ถูกสร้างเองตอนเขียนครั้งแรก · schema: RawConfig.analytics_engine_datasets = [{ binding, dataset }]
+  // (CALL_METRICS สถิติวิดีโอคอลแม่หมอ ถอดออกพร้อมระบบปรึกษาแม่หมอ 2026-12-04)
   "analytics_engine_datasets": [
-    {
-      "binding": "CALL_METRICS",
-      "dataset": "seertarot_calls"
-    },
     // INP ผู้ใช้จริงพร้อมตัวการ — 1 จุดต่อหน้าที่ INP ≥ 200 ms (src/lib/observability/inp-metrics.ts)
     // ไม่มีข้อมูลส่วนตัว: เส้นทาง · ตัวระบุ element · ชนิดเครื่อง · ตัวเลขเวลา · อ่านผลด้วย `npm run cf:inp-stats`
     {
@@ -171,9 +158,6 @@
     "NODE_ENV": "production",
     "NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT": "https://ik.imagekit.io/seertarotweb",
     "NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME": "xtgpasdc",
-    // ราคาตั้งต้นของบัตรผ่านสตูดิโอแม่หมอ 30 วัน (บาท · src/lib/studio/plan.ts) — ไม่ใช่ความลับ ห้ามตั้งซ้ำเป็น secret (ชื่อชนกัน deploy ล้ม)
-    // ปกติแก้ราคาที่แผงแอดมิน แท็บ "หมอดูพาร์ทเนอร์" (ราคากลาง + ราคาเฉพาะแม่หมอ) — เลขนี้ใช้เมื่อแอดมินยังไม่ได้ตั้ง
-    "STUDIO_PRO_PRICE_THB": "299",
     // ส่งความเชื่อมโยงระหว่างไพ่ (ธาตุ · แก่นเรื่อง · คู่ไพ่ที่แม่หมอตรวจแล้ว) เข้า prompt คำอ่าน — src/lib/ai/prompt.ts
     // เจ้าของสั่งเปิด 2026-10-28 "ใช้ claude เป็นแกนหลัก ให้อ่านตรงแม่นกว่านี้ ไม่ต้องวัด ทำเลย" (เดิมรอผล ai:judge)
     "RELATIONS_IN_PROMPT": "1"

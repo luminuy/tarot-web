@@ -247,7 +247,7 @@ jobs:
                   owner: context.repo.owner,
                   repo: context.repo.repo,
                   issue_number: context.issue.number,
-                  body: '🛑 PR นี้ยกแพ็กเกจที่ประกอบเป็น Worker (`next` / `wrangler` / `@opennextjs/*`) จึงไม่ถูก merge อัตโนมัติ (A10-02 · INC-0285)\n\nก่อนกด merge: รัน `npm run build:worker` แล้ว `npx wrangler dev` ยิง `/api/auth/me` และ `/readers` ให้ตอบปกติ · ถ้าเป็นคู่ `next` ↔ `@opennextjs/cloudflare` ให้ยกสองตัวพร้อมกันและอัปเดต `PROVEN_PAIR` ใน `scripts/qa/test-next-adapter-pair.ts`'
+                  body: '🛑 PR นี้ยกแพ็กเกจที่ประกอบเป็น Worker (`next` / `wrangler` / `@opennextjs/*`) จึงไม่ถูก merge อัตโนมัติ (A10-02 · INC-0285)\n\nก่อนกด merge: รัน `npm run build:worker` แล้ว `npx wrangler dev` ยิง `/api/auth/me` และ `/reset-password` ให้ตอบปกติ · ถ้าเป็นคู่ `next` ↔ `@opennextjs/cloudflare` ให้ยกสองตัวพร้อมกันและอัปเดต `PROVEN_PAIR` ใน `scripts/qa/test-next-adapter-pair.ts`'
                 });
                 return;
               }

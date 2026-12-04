@@ -332,7 +332,7 @@ async function run() {
   console.log("  ✓ 8. ช่องทางแอป iOS: Bearer ผ่านด่าน Origin · หัวผิดรูป/ต่างโดเมนยังโดนกั้น · ล็อกอินคืนโทเคนใน body");
 
   // ── 9. ปลายทางหลังล็อกอิน OAuth ต้องอยู่บนโดเมนเรา (A1-02) ─────────────────
-  for (const good of ["/", "/en/cards", "/readers/bookings?tab=1#x"]) {
+  for (const good of ["/", "/en/cards", "/account?tab=1#x"]) {
     if (toSafeReturnPath(good) !== good) throw new Error(`❌ A1-02: path ปกติ "${good}" ถูกปฏิเสธ`);
   }
   // ค่าที่ตัวแยก URL ตีความเป็นโฮสต์อื่นได้ (อักขระควบคุม · backslash · ยุบ path แล้วขึ้นต้น //)

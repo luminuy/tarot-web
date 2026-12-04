@@ -332,20 +332,7 @@ if (backupWf) {
     }),
     "   ➔ bucket ใหม่ใน wrangler.jsonc ที่ยังไม่มีจริง = wrangler deploy ล้มทั้งรอบ",
   );
-  const wrangler = fs.readFileSync(path.join(ROOT, "wrangler.jsonc"), "utf-8");
-  const lc = fs.readFileSync(path.join(ROOT, "scripts/cf-r2-lifecycle.ts"), "utf-8");
-  check(
-    "โลโก้แม่หมออยู่ bucket แยก (`STUDIO_BUCKET`) และสคริปต์กฎลบยืนยันว่าไม่มีกฎครอบ `studio-logo/`",
-    /"binding"\s*:\s*"STUDIO_BUCKET"/.test(wrangler) && /STUDIO_MUST_KEEP = \["studio-logo\/"\]/.test(lc),
-    "   ➔ โลโก้ปนกับ bucket การ์ดแชร์ = กฎลบ 90 วันลบโลโก้ทิ้ง",
-  );
-  const studioSrc = ["src/lib/studio/logo.ts", "src/app/api/marketplace/studio/logo/route.ts", "src/app/api/studio/logo/[readerId]/[file]/route.ts"]
-    .map((f) => fs.readFileSync(path.join(ROOT, f), "utf-8"))
-    .join("\n");
-  check(
-    "โค้ดโลโก้แม่หมออ่าน/เขียน/ลบผ่าน `getStudioBucket()` เท่านั้น (ไม่แตะ bucket การ์ดแชร์)",
-    /getStudioBucket\(\)/.test(studioSrc) && !/getShareBucket/.test(studioSrc),
-  );
+  // (การตรวจ bucket โลโก้ Reader Studio ถอดพร้อมระบบ 2026-12-04)
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -438,8 +425,8 @@ const smokePath = path.join(ROOT, ".github/scripts/worker-smoke.sh");
 const smokeSrc = fs.existsSync(smokePath) ? fs.readFileSync(smokePath, "utf-8") : "";
 check("มีสคริปต์ยืนยัน Worker `.github/scripts/worker-smoke.sh`", smokeSrc.length > 0);
 check(
-  "สคริปต์ smoke ยิงเส้นที่ต้องผ่าน Worker (/readers + /api/cron/*) ไม่ใช่หน้า static",
-  /\/readers/.test(smokeSrc) && /\/api\/cron\//.test(smokeSrc),
+  "สคริปต์ smoke ยิงเส้นที่ต้องผ่าน Worker (/reset-password + /api/cron/*) ไม่ใช่หน้า static",
+  /\/reset-password/.test(smokeSrc) && /\/api\/cron\//.test(smokeSrc),
   "   ➔ เส้นที่ขอบตอบเองไม่ปลุก Worker — Worker ล้ม (1101) ก็ยังเขียว",
 );
 {

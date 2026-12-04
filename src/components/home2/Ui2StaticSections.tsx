@@ -515,37 +515,6 @@ export function Ui2BentoSection({ isEnglish, href }: { isEnglish: boolean; href:
               {isEnglish ? "Topic \u201cNew job\u201d \u00b7 check back in 27 days" : "เรื่อง \u201cงานใหม่\u201d \u00b7 นัดกลับมาเช็กอีก 27 วัน"}
             </span>
           </Link>
-
-          {/*
-            คุยกับแม่หมอตัวจริง — แม่หมอจริงที่ว่างเร็วที่สุด 1–2 คน (เจ้าของเคาะ 2026-10-12 · คำถามเปิดข้อ 1)
-            HTML นิ่งมาแค่หัวข้อ + ลิงก์ · รายชื่อเติมโดย astro/scripts/ui2-home.ts จาก /api/marketplace/readers/featured
-            ตอนเลื่อนมาใกล้ · ไม่มีใครว่าง/อ่านไม่ได้ = เหลือลิงก์ล้วน (ห้ามชื่อหรือราคาสมมุติ)
-            ⚠️ กล่องนี้ไม่ใช่ลิงก์ทั้งกล่อง — รายชื่อแต่ละคนเป็นลิงก์ของตัวเอง (ลิงก์ซ้อนลิงก์ผิด HTML)
-          */}
-          <div className="ui2-tile ui2-tile-wide-md ui2-reveal" data-ui2-readers={isEnglish ? "en" : "th"}>
-            <h3 className="ui2-tile-title">
-              <ThaiPhrases>
-                {isEnglish ? (
-                  <>
-                    <b>Talk</b> with a real reader
-                  </>
-                ) : (
-                  <>
-                    <b>คุย</b>กับแม่หมอตัวจริง
-                  </>
-                )}
-              </ThaiPhrases>
-            </h3>
-            <p className="ui2-tile-desc">
-              {isEnglish
-                ? "Book a session with a human reader when you want to talk it through."
-                : "อยากคุยกับคนจริง ๆ จองเวลากับแม่หมอที่เปิดรับได้เลย"}
-            </p>
-            <ul className="ui2-readers" data-ui2-readers-list hidden />
-            <Link href={href("/readers")} prefetch={false} className="ui2-tile-go">
-              {isEnglish ? "See all readers" : "ดูแม่หมอทั้งหมด"}
-            </Link>
-          </div>
         </div>
       </div>
     </section>

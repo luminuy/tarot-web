@@ -33,8 +33,6 @@
  * | `/natal/report` ภาพรวมในรายงานเสียเงิน | Sonnet · effort `medium` | ของที่ผู้ใช้จ่ายเงิน |
  * | `/journal/reflect` · `/journal/monthly-summary` | Haiku · effort `medium` | เรียบเรียงจากข้อเท็จจริงที่โค้ดคำนวณแล้ว (เดิม Sonnet low) |
  * | `/reading/clarify` ถามกลับก่อนสับไพ่ | Haiku · ปิดโหมดคิด · ยิงคู่กับ Groq | หน้าเว็บตัดที่ 2.5 วินาที ใช้คำตอบ Claude ถ้ามาทัน ไม่ทันใช้ Groq |
- * ที่ไม่ใช้ Claude โดยตั้งใจ:
- * - Reader Studio ร่างคำอ่าน ➔ Gemini — ร่าง DPA (`docs/legal/READER_STUDIO_DPA_DRAFT.md`) ระบุ Gemini เป็นผู้ประมวลผลช่วงรายเดียว
  */
 
 import {

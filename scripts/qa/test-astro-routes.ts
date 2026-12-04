@@ -71,7 +71,7 @@ for (const [href, expected] of [
   ["/account", true],
   ["/accountant", false],
   ["/reading/chat", true],
-  /* หน้าดูดวงรายผัง — prefix `/read` ต้องไม่ครอบ `/readers` (ยังเป็นหน้าไดนามิกของ Next) */
+  /* หน้าดูดวงรายผัง — prefix `/read` ต้องไม่ครอบ `/readers` (ระบบแม่หมอถอดแล้ว · เส้นเก่าเด้ง 301 ที่ `public/_redirects`) */
   ["/read/celtic-cross", true],
   ["/en/read/daily", true],
   ["/readers", false],

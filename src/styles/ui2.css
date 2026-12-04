@@ -1434,71 +1434,6 @@ a.ui2-tile:active {
 .ui2-journal-strip .is-next {
   box-shadow: inset 0 0 0 1.5px var(--ui2-gold-solid), 0 0 16px rgba(255, 200, 110, 0.4);
 }
-/* แม่หมอตัวจริงที่ว่างเร็วสุด (เติมโดย astro/scripts/ui2-home.ts) */
-.ui2-readers {
-  display: grid;
-  gap: 8px;
-}
-.ui2-readers[hidden] {
-  display: none;
-}
-/* มีรายชื่อแม่หมอจริงแล้ว ➔ ซ่อนคำอธิบายทั่วไป (แบบภาพต้นแบบ) · ยังไม่มี/โหลดไม่ได้ = คำอธิบาย + ลิงก์ล้วน */
-[data-ui2-readers]:has(.ui2-readers:not([hidden])) > .ui2-tile-desc {
-  display: none;
-}
-.ui2-reader-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 60px;
-  padding: 8px 10px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.04);
-  box-shadow: 0 0 0 1px var(--ui2-line-night);
-  transition: box-shadow var(--dur-fast) var(--ease-out);
-}
-.ui2-reader-avatar {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 50px;
-  height: 50px;
-  border-radius: 999px;
-  overflow: hidden;
-  font-family: var(--ui2-font-display);
-  font-weight: 500;
-  font-size: 18px;
-  color: var(--ui2-gold-solid);
-  background: linear-gradient(160deg, #5A4130, #241A12);
-  box-shadow: 0 0 0 2px rgba(255, 214, 140, 0.6);
-}
-.ui2-reader-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.ui2-reader-body {
-  display: grid;
-  min-width: 0;
-}
-.ui2-reader-name {
-  font-family: var(--ui2-font-display);
-  font-weight: 500;
-  font-size: 16px;
-  color: var(--ui2-on-night);
-}
-.ui2-reader-meta {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--ui2-on-night-soft);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.ui2-reader-meta.is-live {
-  color: var(--ui2-teal-text);
-}
-
 /* ═════════════════════════════════════════════════════════════════════════
    ส่วน 6.5 · คลังไพ่ยิปซี — หัวเรื่องซ้าย ข้อมูลขวา (ต้นแบบ fastwork.com/selling#profile-showcase)
    มือถือ/แท็บเล็ต (< 1024): หัวเรื่องเป็นแถบเม็ดยาเลื่อนแนวนอนเหนือการ์ด · คอม: รายการหัวเรื่องตัวใหญ่เทา/ดำ
@@ -2643,9 +2578,11 @@ html[data-consent-ask] .ui2-sticky {
   .ui2-bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  /* แท็บเล็ต: อ่านทีละใบ + พิธีเช้าเต็มแถว · สมุดดวงคู่กับแม่หมอตัวจริง (ไม่ให้กล่องใดยืดจนว่าง) */
+  /* แท็บเล็ต: อ่านทีละใบ + พิธีเช้า + สมุดดวงเต็มแถว (กล่องแม่หมอตัวจริงถอดออก 2026-12-04 — สมุดดวงยืดแทน ไม่ให้เหลือช่องว่าง)
+     คอม (≥ 1024): สมุดดวงกว้าง 2 ช่องข้างพิธีเช้าที่สูง 2 แถว */
   .ui2-tile-wide,
-  .ui2-tile-tall {
+  .ui2-tile-tall,
+  .ui2-tile-journal {
     grid-column: span 2;
   }
 }
@@ -2784,9 +2721,6 @@ html[data-consent-ask] .ui2-sticky {
   }
   .ui2-note-slot:hover {
     z-index: 9;
-  }
-  .ui2-reader-link:hover {
-    box-shadow: 0 0 0 1px rgba(255, 217, 143, 0.5);
   }
   a.ui2-tile:hover {
     translate: 0 -4px;

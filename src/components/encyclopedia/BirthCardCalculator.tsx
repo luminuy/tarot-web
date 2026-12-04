@@ -480,7 +480,7 @@ export function BirthCardCalculator({ majorCards }: BirthCardCalculatorProps = {
             title={isEnglish ? "The Oracle Reads Your Birth Cards" : "คำอ่านไพ่ประจำตัวจากแม่หมอ"}
           />
 
-          {/* ไปต่อ — ปุ่มแชร์ + ทางไปต่อ 3 ทางในแถวเดียว */}
+          {/* ไปต่อ — ปุ่มแชร์ + ทางไปต่อในแถวเดียว */}
           <div className="v2-bc-next">
             <button type="button" onClick={handleShare} className="ui2-btn-ghost v2-bc-share">
               {copied
@@ -495,7 +495,6 @@ export function BirthCardCalculator({ majorCards }: BirthCardCalculatorProps = {
               <Link href="/daily">{isEnglish ? "Daily Tarot" : "ดูดวงรายวัน"}</Link>
               <Link href="/love/1-card">{isEnglish ? "Love Tarot 1 Card" : "ดูดวงความรัก 1 ใบ"}</Link>
               <Link href="/spreads/celtic-cross">{isEnglish ? "Celtic Cross 10 Cards" : "ผังเซลติกครอส 10 ใบ"}</Link>
-              <Link href="/readers">{isEnglish ? "Talk to a Reader" : "ปรึกษาแม่หมอตัวจริง"}</Link>
             </nav>
           </div>
         </div>
