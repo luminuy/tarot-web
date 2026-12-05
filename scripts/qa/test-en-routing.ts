@@ -19,7 +19,7 @@ import path from "node:path";
 import sitemap from "../../src/app/sitemap";
 import { ARTICLES } from "../../src/data/articles";
 import { SPREAD_TOPICS } from "../../src/data/spread-topics";
-import { buildAlternates, SITE_ORIGIN } from "../../src/lib/config/site";
+import { buildAlternates, ENGLISH_INDEXABLE, SITE_ORIGIN } from "../../src/lib/config/site";
 import { EN_TWIN_ROUTES, hasEnglishTwin, localeHref } from "../../src/lib/i18n/paths";
 import { collectRenderedPages, renderedRouteMap } from "./lib/rendered-pages";
 import { assertNonEmptyCorpus } from "./lib/corpus";
@@ -172,12 +172,21 @@ for (const withTwin of ["/blog", "/blog/how-to-ask-tarot-questions", "/spreads/t
 }
 
 // ── 4. hreflang ต้องไม่โกหก ────────────────────────────────────────────────
+/*
+ * สวิตช์ `ENGLISH_INDEXABLE` (2026-12-04 · หลัง Google Core Update พ.ย.): ปิด = หน้า /en ทั้งหมด noindex
+ * ไม่ประกาศ hreflang และไม่อยู่ใน sitemap — ด่านนี้ตรวจทั้งสองโหมด เปิดกลับเมื่อไรข้อตรวจชุดเดิมกลับมาเอง
+ */
+console.log(`  ℹ️ ENGLISH_INDEXABLE = ${ENGLISH_INDEXABLE}`);
 const twinAlternates = buildAlternates("/cards", { locale: "th", englishTwin: true });
-check(
-  "buildAlternates ของหน้าที่มีฝาแฝด ชี้ th → / และ en → /en",
-  twinAlternates.languages?.["th-TH"] === `${SITE_ORIGIN}/cards` &&
-    twinAlternates.languages?.["en-US"] === `${SITE_ORIGIN}/en/cards`,
-);
+if (ENGLISH_INDEXABLE) {
+  check(
+    "buildAlternates ของหน้าที่มีฝาแฝด ชี้ th → / และ en → /en",
+    twinAlternates.languages?.["th-TH"] === `${SITE_ORIGIN}/cards` &&
+      twinAlternates.languages?.["en-US"] === `${SITE_ORIGIN}/en/cards`,
+  );
+} else {
+  check("ปิดดัชนีอังกฤษ: buildAlternates ไม่ประกาศ hreflang แม้หน้ามีฝาแฝด", !("languages" in twinAlternates));
+}
 check(
   "buildAlternates ไม่ใช้ ?lang= ในค่า hreflang อีกแล้ว",
   !JSON.stringify(twinAlternates).includes("?lang="),
@@ -231,6 +240,13 @@ for (const route of EN_TWIN_ROUTES) {
   }
   const thaiUrl = `${SITE_ORIGIN}${thaiRoute === "/" ? "" : thaiRoute}`;
   const englishUrl = `${SITE_ORIGIN}${englishRoute}`;
+  if (!ENGLISH_INDEXABLE) {
+    const thHtml = routeMap.get(thaiRoute) ? fs.readFileSync(routeMap.get(thaiRoute)!.file, "utf-8") : "";
+    const enHtml = routeMap.get(englishRoute) ? fs.readFileSync(routeMap.get(englishRoute)!.file, "utf-8") : "";
+    check(`ปิดดัชนีอังกฤษ: ${thaiRoute} และ ${englishRoute} ไม่ประกาศ hreflang`, hreflangHrefs(thaiRoute).length === 0 && hreflangHrefs(englishRoute).length === 0);
+    check(`ปิดดัชนีอังกฤษ: ${englishRoute} เป็น noindex (หน้าไทยยังเปิดดัชนี)`, /<meta[^>]+name="robots"[^>]*noindex/i.test(enHtml) && !/<meta[^>]+name="robots"[^>]*noindex/i.test(thHtml));
+    continue;
+  }
 
   for (const [label, current] of [
     [`(th)${thaiRoute}`, thaiRoute],
@@ -285,7 +301,11 @@ for (const entry of entries) {
 check("ทุก hreflang ใน sitemap ชี้ไปยัง URL ที่มีอยู่ใน sitemap เอง", reciprocal, missingTwin ?? undefined);
 
 const englishEntries = entries.filter((entry) => entry.url.startsWith(`${SITE_ORIGIN}/en`));
-check("sitemap มี URL ภาษาอังกฤษ (อย่างน้อย 100 หน้า)", englishEntries.length >= 100, `พบ ${englishEntries.length}`);
+if (ENGLISH_INDEXABLE) {
+  check("sitemap มี URL ภาษาอังกฤษ (อย่างน้อย 100 หน้า)", englishEntries.length >= 100, `พบ ${englishEntries.length}`);
+} else {
+  check("ปิดดัชนีอังกฤษ: sitemap ไม่มี URL /en เลย", englishEntries.length === 0, `พบ ${englishEntries.length}`);
+}
 check(
   "ทุก URL อังกฤษใน sitemap มีคู่ภาษาไทยเสมอ",
   englishEntries.every((entry) => urls.has(entry.url.replace(`${SITE_ORIGIN}/en`, SITE_ORIGIN) || SITE_ORIGIN)),
@@ -530,7 +550,7 @@ for (const entry of phraseLeaks.slice(0, 10)) {
       .map((l) => l.split(/\s+/)[0]),
   );
   // เส้นที่ Worker เป็นคนตอบ (ไม่มีไฟล์ static) — ดู run_worker_first ใน wrangler.jsonc
-  const WORKER_PREFIXES = ["/api/", "/admin", "/readers", "/reset-password", "/s/", "/tester", "/_next/"];
+  const WORKER_PREFIXES = ["/api/", "/admin", "/reset-password", "/s/", "/tester", "/_next/"];
   const isStaticFile = (href: string) =>
     /\.[a-z0-9]{2,5}$/i.test(href) &&
     ["public", "dist"].some((dir) => fs.existsSync(path.join(ROOT, dir, decodeURIComponent(href))));
@@ -596,8 +616,7 @@ for (const entry of phraseLeaks.slice(0, 10)) {
   const hasId = (html: string, id: string) =>
     html.includes(`id="${id}"`) || html.includes(`id='${id}'`) || html.includes(`name="${id}"`);
   const dead = new Map<string, string>();
-  // สตูดิโอแม่หมอ (noindex · วาดทั้งหน้าฝั่งไคลเอนต์ — `<main>` เกิดหลังโหลด) ยังไม่มีเป้าหมายใน HTML ดิบ · เจ้าของโค้ด: ระบบแม่หมอ ➔ ตามแก้แล้วลบบรรทัดนี้
-  const FRAGMENT_PENDING = new Set(["/readers/studio#main-content"]);
+  const FRAGMENT_PENDING = new Set<string>();
   for (const page of pages) {
     const html = htmlOf.get(routeKey(page.route)) ?? "";
     for (const m of html.matchAll(/<a\b[^>]*?\shref="([^"]*#[^"]+)"/g)) {

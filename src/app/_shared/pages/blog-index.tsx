@@ -15,7 +15,7 @@ const COPY = {
   th: {
     title: "คัมภีร์บทความและคู่มือดูดวงไพ่ยิปซี ทาโรต์ 1909",
     description:
-      "รวมบทความดูดวงไพ่ยิปซี ความรัก การงาน การเงิน ผังพยากรณ์ 26 แบบ และความหมายไพ่ 78 ใบ โดยแม่หมอแห่งวิหาร SeerTarot",
+      "รวมบทความดูดวงไพ่ยิปซี ความรัก การงาน การเงิน ผังพยากรณ์ 26 แบบ และความหมายไพ่ 78 ใบ โดยทีมงาน SeerTarot",
     keywords: [
       "ดูดวงไพ่ยิปซี",
       "บทความไพ่ทาโรต์",
@@ -124,7 +124,8 @@ export function BlogIndexBody({ locale, list }: { locale: Locale; list: ReactNod
       dateModified: article.updatedAt,
       author: {
         "@type": "Organization",
-        name: "SeerTarot Sanctuary",
+        name: isEnglish ? "SeerTarot Team" : "ทีมงาน SeerTarot",
+        url: localizedUrl("/about", "th"),
       },
     })),
   };

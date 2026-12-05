@@ -835,7 +835,7 @@ const needsServer = BUDGETS.some((b) => !htmlFileFor(b.route));
     console.log("  ✅ public/_headers ตั้ง `s-maxage` ให้หน้า HTML แล้ว");
   }
 
-  for (const route of ["/s/:id", "/readers"]) {
+  for (const route of ["/s/:id"]) {
     if (nextConfigText.includes(`source: "${route}"`)) {
       console.log(`  ✅ next.config.ts ตั้งส่วนหัวแคชของ ${route} ไว้เอง (ไม่ปล่อยให้ Next ใส่ no-store)`);
     } else {

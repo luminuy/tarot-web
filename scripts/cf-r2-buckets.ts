@@ -14,8 +14,11 @@
 import { assertR2BucketPrivate, ensureR2Bucket } from "./lib/cloudflare-r2";
 import { r2Bindings } from "./lib/wrangler-r2";
 
-/** binding ที่ต้องไม่มีทางเข้าสาธารณะ — โลโก้แม่หมอเสิร์ฟผ่าน `/api/studio/logo/*` เท่านั้น */
-const PRIVATE_BINDINGS = new Set(["STUDIO_BUCKET"]);
+/**
+ * binding ที่ต้องไม่มีทางเข้าสาธารณะ — ตอนนี้ไม่มี (`STUDIO_BUCKET` โลโก้ Reader Studio ถอดพร้อมระบบ 2026-12-04)
+ * เพิ่ม bucket ส่วนตัวใหม่ให้ใส่ชื่อ binding ที่นี่
+ */
+const PRIVATE_BINDINGS = new Set<string>();
 
 async function main(): Promise<void> {
   for (const { binding, bucket } of r2Bindings()) {

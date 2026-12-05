@@ -100,7 +100,11 @@ export const ArticleReadingClient: React.FC<Props> = ({ article, relatedArticles
           <span aria-hidden="true" className="v2-ar-sep" />
           <span>{isEnglish ? readTimeFormatted : `เวลาอ่าน ${article.readTime}`}</span>
           <span aria-hidden="true" className="v2-ar-sep" />
-          <span>{isEnglish ? `By ${articleAuthor}` : `โดย ${article.author}`}</span>
+          <span>
+            {isEnglish ? "By " : "โดย "}
+            {/* ไบไลน์ชี้หน้า /about ที่บอกว่าใครดูแลเว็บ (E-E-A-T · /about มีฉบับไทยอย่างเดียว) */}
+            <a href="/about" className="underline underline-offset-2">{articleAuthor}</a>
+          </span>
           <span aria-hidden="true" className="v2-ar-sep" />
           {/* วันที่ที่มองเห็น = ค่าเดียวกับ JSON-LD dateModified และ sitemap (B3-04) */}
           <span>

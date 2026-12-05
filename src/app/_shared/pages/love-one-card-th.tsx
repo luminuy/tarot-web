@@ -169,7 +169,6 @@ export function LoveOneCardBodyTh({ ritual }: { ritual: ReactNode }) {
               { label: "รวมผังดูดวงไพ่ยิปซีความรักทุกแบบ", href: "/spreads/topic/love" },
               { label: "ดูดวงไพ่ยิปซีรายวัน", href: "/daily" },
               { label: "คำนวณไพ่ประจำตัว", href: "/cards/birth-card" },
-              { label: "ปรึกษาแม่หมอตัวจริง", href: "/readers" },
             ]}
           >
             <div className="space-y-4 text-xs sm:text-sm text-[#4A4338] font-sans leading-relaxed">

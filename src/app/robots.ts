@@ -5,7 +5,7 @@ import { SITE_ORIGIN } from "@/lib/config/site";
  * เส้นทางที่ห้ามบอตทุกตัวคลาน — เหลือแค่ API
  * ⚠️ ต้องใช้ชุดเดียวกันทั้งกฎของบอตทั่วไปและกฎของบอต AI search
  *
- * A6-06: หน้าส่วนตัว (/account · /admin · /tester · /reset-password · /readers/console · /readers/queue)
+ * A6-06: หน้าส่วนตัว (/account · /admin · /tester · /reset-password)
  * **ห้ามใส่ Disallow** — ทุกหน้าประกาศ `noindex` ในตัวอยู่แล้ว (ด่าน test-code-debt ข้อ 13 ตรวจ)
  * ถ้าบล็อกการคลาน บอตจะไม่เคยเห็น noindex แล้ว URL ที่มีลิงก์เข้า (/account อยู่ในหัวเว็บทุกหน้า)
  * จะโผล่ใน Google แบบ "Indexed, though blocked by robots.txt" ไม่มีคำอธิบาย
@@ -79,8 +79,8 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/"],
       },
     ],
-    // sitemap หลัก (หน้าคงที่ทั้งหมด) + sitemap โปรไฟล์แม่หมอที่อ่านจาก D1 สด (`src/app/(th)/readers/sitemap.ts` · A7-04)
-    sitemap: [`${SITE_ORIGIN}/sitemap.xml`, `${SITE_ORIGIN}/readers/sitemap.xml`],
+    // sitemap หลักอย่างเดียว (sitemap โปรไฟล์แม่หมอถอดพร้อมระบบปรึกษาแม่หมอ 2026-12-04)
+    sitemap: [`${SITE_ORIGIN}/sitemap.xml`],
     host: SITE_ORIGIN,
   };
 }

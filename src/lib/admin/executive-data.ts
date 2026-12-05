@@ -11,7 +11,7 @@ import { getStripeAdminSummary, stripeKeyMode, type StripeAdminSummary } from "@
 import { getAppDB } from "@/lib/platform/db";
 import { getStats } from "@/lib/stats/read";
 import { utcDay } from "@/lib/stats/record";
-import { STUDIO_PASS_ORDER_PREFIX } from "@/lib/studio/plan";
+import { STUDIO_PASS_ORDER_PREFIX } from "@/lib/marketplace/legacy-orders";
 
 import {
   buildExecutiveReport,
@@ -162,28 +162,25 @@ async function readD1(today: string, days: number): Promise<ExecutiveD1Input> {
 export interface NavBadges {
   /** เงินจริงที่ต้องคืนลูกค้าแต่ยังไม่ได้คืน */
   refundDue: number | null;
-  /** แม่หมอสมัครเข้ามา รอแอดมินตรวจ */
-  pendingReaders: number | null;
   /** ความเห็นจากผู้ใช้ใน 7 วันล่าสุด */
   newFeedback: number | null;
   /** โหมดคีย์ Stripe — `test` = ป้ายเตือนบนหัวแอดมินว่ายังไม่ใช่เงินจริง */
   stripeMode: "live" | "test" | null;
 }
 
-/** ตัวเลขเตือนบนเมนูข้างของแอดมิน — นับอย่างเดียว 3 คำถาม เบาพอจะเรียกทุกครั้งที่เปลี่ยนแท็บ */
+/** ตัวเลขเตือนบนเมนูข้างของแอดมิน — นับอย่างเดียว 2 คำถาม เบาพอจะเรียกทุกครั้งที่เปลี่ยนแท็บ */
 export async function getNavBadges(): Promise<NavBadges> {
   const db = await safe(() => getAppDB());
-  if (!db) return { refundDue: null, pendingReaders: null, newFeedback: null, stripeMode: stripeKeyMode() };
+  if (!db) return { refundDue: null, newFeedback: null, stripeMode: stripeKeyMode() };
   const count = (sql: string, ...args: unknown[]) =>
     safe(async () => Number((await db.prepare(sql).bind(...args).first<{ n: number }>())?.n ?? 0));
-  const [refundDue, pendingReaders, newFeedback] = await Promise.all([
+  const [refundDue, newFeedback] = await Promise.all([
     count(
       "SELECT COUNT(*) AS n FROM payments WHERE refund_due = 1 AND provider != 'simulator' AND (provider_ref IS NULL OR provider_ref NOT LIKE 'cs\\_test\\_%' ESCAPE '\\')",
     ),
-    count("SELECT COUNT(*) AS n FROM readers WHERE status = 'pending'"),
     count("SELECT COUNT(*) AS n FROM user_feedback WHERE created_at >= ?", Date.now() - 7 * 86_400_000),
   ]);
-  return { refundDue, pendingReaders, newFeedback, stripeMode: stripeKeyMode() };
+  return { refundDue, newFeedback, stripeMode: stripeKeyMode() };
 }
 
 /** รายงานผู้บริหารช่วง `days` วันล่าสุด (รวมวันนี้) เทียบช่วงก่อนหน้ายาวเท่ากัน + สรุปเงินจาก Stripe */

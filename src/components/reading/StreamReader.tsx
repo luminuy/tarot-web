@@ -2,7 +2,6 @@
 
 import { FallbackNotice } from "@/components/reading/FallbackNotice";
 import React, { useEffect, useRef, useState, useMemo } from "react";
-import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { motion } from "motion/react";
 import { DUR, EASE } from "@/lib/motion";
 import type { Reading } from "@/lib/schema/reading";
@@ -13,7 +12,6 @@ import type { TarotCard } from "@/data/cards/types";
 import { useCardResolver } from "@/data/cards/client-deck";
 import { ElementalBalanceWidget } from "@/components/reading/ElementalBalanceWidget";
 import { OracleMantraCard } from "@/components/reading/OracleMantraCard";
-import { trackEvent } from "@/lib/analytics";
 import { AccuracyRatingWidget } from "./AccuracyRatingWidget";
 import { ProvablyFairPanel } from "./ProvablyFairPanel";
 import { CollapsibleCard } from "./CollapsibleCard";
@@ -660,24 +658,6 @@ export const StreamReader: React.FC<StreamReaderProps> = ({
           </>
           )}
 
-          {/* ปรึกษาแม่หมอตัวจริง */}
-          <section className="v2-sr-human">
-            <span>
-              <b>{isEnglish ? "Want a human reader to go deeper?" : "อยากคุยเจาะลึกกับแม่หมอตัวจริง?"}</b>
-              <small>
-                {isEnglish
-                  ? "Consult a tarot reader 1-on-1 and bring this spread with you."
-                  : "ปรึกษาแม่หมอผู้เชี่ยวชาญแบบตัวต่อตัว พร้อมส่งต่อผลไพ่ชุดนี้ไปคุยต่อได้ทันที"}
-              </small>
-            </span>
-            <Link
-              href="/readers"
-              onClick={() => trackEvent("reader_consult_click", { source: "stream_end" })}
-              className="v2-sr-btn"
-            >
-              {isEnglish ? "Consult a reader" : "ปรึกษาแม่หมอตัวจริง"}
-            </Link>
-          </section>
         </div>
       )}
 

@@ -467,8 +467,7 @@ for (const file of allSrcTsx) {
 // ด่านนี้จึงตรวจ **ทุกหน้าของทั้งเว็บ** สองชั้น:
 //   7.1 ชั้น artifact — HTML ที่ build ออกมาจริงทุกไฟล์ต้องมีแอตทริบิวต์ `data-site-header="` และแท็ก `<footer`
 //       (โครง layout ที่หายไปอ่านจาก page.tsx มองไม่เห็น — นั่นคือต้นเหตุของ INC-0110)
-//   7.2 ชั้น source — หน้าที่เป็น dynamic ไม่มี HTML ให้ตรวจตอน build (`/readers/[id]`,
-//       `/readers/queue/[id]`, `/s/[id]`) จึงต้องไล่จาก page.tsx ขึ้นไปตาม layout แม่
+//   7.2 ชั้น source — หน้าที่เป็น dynamic ไม่มี HTML ให้ตรวจตอน build (`/s/[id]`) จึงต้องไล่จาก page.tsx ขึ้นไปตาม layout แม่
 //       และตามการ import ลึกไม่เกิน 3 ชั้น (หน้าแรกเป็นของ Astro · TarotFlow เรนเดอร์หัวเว็บเอง)
 //
 // ฟุตเตอร์ถูกตรวจคู่กับหัวเว็บเสมอ เพราะทั้งสองอย่างหายไปพร้อมกันทุกครั้งที่ layout หาย
@@ -487,12 +486,6 @@ const INTENTIONALLY_BARE: { route: string; reason: string }[] = [
   { route: "admin", reason: "แผงแอดมิน — ธีมและเมนูคนละชุดกับหน้าเว็บสาธารณะ (noindex)" },
   { route: "admin/login", reason: "หน้าเข้าสู่ระบบของแผงแอดมิน (noindex)" },
   { route: "tester", reason: "โหมดผู้ทดสอบภายใน — ธีมมืดคนละชุด (noindex)" },
-  { route: "readers/console", reason: "แผงทำงานหลังบ้านของแม่หมอ มีแถบของตัวเอง (noindex)" },
-  { route: "readers/studio", reason: "สตูดิโอแม่หมอ — เครื่องมือหลังบ้านแบบเดียวกับแผงคิว มีแถบแท็บของตัวเอง (noindex)" },
-  {
-    route: "r/[token]",
-    reason: "คำอ่านส่วนตัวที่แม่หมอส่งให้ลูกค้า แสดงในแบรนด์ของแม่หมอ (noindex · ไม่ส่ง Referer) หัวเว็บ SeerTarot จะแย่งแบรนด์และพาลูกค้าออกจากคำอ่าน",
-  },
   {
     route: "reading/chat",
     reason: "ห้องแชท — มีแถบหัวบางของตัวเองพร้อมปุ่มกลับหน้าคำทำนาย (INC-0109) หัวเว็บเต็มจะกินพื้นที่จอสนทนา",
@@ -509,7 +502,7 @@ const INTENTIONALLY_BARE: { route: string; reason: string }[] = [
 ];
 const BARE_ROUTES = new Set(INTENTIONALLY_BARE.map((x) => x.route));
 
-/** `src/app/(th)/readers/queue/[id]/page.tsx` ➔ `readers/queue/[id]` (route group ไม่นับเป็น path) */
+/** `src/app/(th)/blog/[slug]/page.tsx` ➔ `blog/[slug]` (route group ไม่นับเป็น path) */
 function routeIdFromPageFile(file: string): string {
   const rel = path.relative(path.join(ROOT, "src/app"), file).split(path.sep).join("/");
   return rel

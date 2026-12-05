@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 
-import { buildAlternates, OG_IMAGE_ALT, OG_IMAGE_URL } from "@/lib/config/site";
+import { buildAlternates, ENGLISH_INDEXABLE, OG_IMAGE_ALT, OG_IMAGE_URL } from "@/lib/config/site";
 import type { Locale } from "@/lib/i18n/types";
 
 /**
@@ -60,6 +60,14 @@ const SITE_ROBOTS: Metadata["robots"] = {
   },
 };
 
+/**
+ * robots ระดับรากแยกภาษา — ต้นไม้อังกฤษเป็น `noindex, follow` เมื่อ `ENGLISH_INDEXABLE` ปิด
+ * (หน้ายังเปิดได้ · Google ยังเดินลิงก์ต่อได้ · ใช้ทั้ง `(en)/layout.tsx` และ `BaseLayout.astro`)
+ */
+export const ROOT_ROBOTS: Record<"th" | "en", Metadata["robots"]> = {
+  th: SITE_ROBOTS,
+  en: ENGLISH_INDEXABLE ? SITE_ROBOTS : { index: false, follow: true },
+};
 
 /**
  * 🔑 คำค้นระดับรากของแต่ละภาษา — หน้าย่อยที่ไม่ประกาศ `keywords` ของตัวเองจะได้ชุดนี้

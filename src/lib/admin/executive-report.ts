@@ -316,7 +316,7 @@ export function buildInsights(
       level: "alert",
       owner: "coo",
       title: `มีเงินต้องคืนลูกค้า ${fmtN(revenue.refundDue.count)} รายการ`,
-      detail: `รวม ${fmtN(revenue.refundDue.thb)} บาท · ดูที่แท็บ "การจอง & การเงิน"`,
+      detail: `รวม ${fmtN(revenue.refundDue.thb)} บาท · ดูที่แท็บ "เงิน"`,
     });
   }
 

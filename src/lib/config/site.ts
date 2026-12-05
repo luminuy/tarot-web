@@ -161,8 +161,28 @@ export function localizedUrl(path: string, locale: Locale): string {
   return locale === "en" ? `${SITE_ORIGIN}/en${normalized}` : `${SITE_ORIGIN}${normalized}`;
 }
 
+/**
+ * 🚦 สวิตช์กลาง: ให้ Google เก็บหน้าอังกฤษ `/en/*` เข้าดัชนีหรือไม่
+ * ---------------------------------------------------------------------------
+ * ปิดไว้ (`false`) ตามคำสั่งเจ้าของ 2026-12-04 หลัง Google November 2026 Core Update (10–24 พ.ย.)
+ * ทำให้ผลค้นหาทั้งเว็บร่วงราว 94% ตั้งแต่ 27 พ.ย. ทั้งที่หน้าไทยยังอยู่ในดัชนีครบ
+ * หน้าอังกฤษ 227 หน้า (ครึ่งเว็บ) เป็นฉบับแปลของหน้าไทยที่พาคนจาก Google มาแค่ราว 1–2 คลิก/วัน
+ * จึงถอดออกจากดัชนีเพื่อให้ Google ประเมินเว็บจากหน้าไทยที่มีคนใช้จริง
+ *
+ * ปิดแล้วได้อะไร (ทุกจุดอ่านค่านี้ที่เดียว):
+ * - หน้า `/en/*` ประกาศ `noindex, follow` (`ROOT_ROBOTS.en` ใน `root-metadata.ts`) + canonical ของตัวเอง
+ *   (noindex คู่ canonical ชี้หน้าอื่นคือผิด — INC-0113b)
+ * - ไม่มี hreflang ไทย ⇄ อังกฤษ (ชี้หา URL ที่ noindex = สัญญาณขัดกัน)
+ * - sitemap มีแต่ URL ไทย
+ * - หน้าอังกฤษยังเปิดได้ปกติ ลิงก์สลับภาษายังใช้ได้ · robots.txt **ห้าม** Disallow `/en` (Google ต้องคลานเห็น noindex)
+ *
+ * เปิดกลับ = เปลี่ยนเป็น `true` ที่เดียว แล้วส่ง sitemap ใหม่
+ */
+export const ENGLISH_INDEXABLE = false;
+
 export function buildAlternates(path: string = "/", options: AlternatesOptions = {}) {
-  const { locale = "th", englishTwin = false } = options;
+  const { locale = "th" } = options;
+  const englishTwin = ENGLISH_INDEXABLE && (options.englishTwin ?? false);
 
   const thaiUrl = localizedUrl(path, "th");
   const englishUrl = localizedUrl(path, "en");

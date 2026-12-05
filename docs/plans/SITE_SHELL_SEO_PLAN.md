@@ -69,8 +69,8 @@ find src -iname "*footer*" -o -iname "*header*"
 | `/cards` | `cards/page.tsx:73` | ❌ | pill `← กลับหน้าดูดวงหลัก` | `SacredNavDropdown` | ❌ |
 | `/spreads` | `spreads/page.tsx:73` | ❌ | pill `← กลับหน้าดูดวงหลัก` | `SacredNavDropdown` | ❌ |
 | `/blog` | `blog/page.tsx:94` | ❌ | pill `← กลับหน้าดูดวงหลัก` (คนละคลาสกับ 2 หน้าบน: `shadow-2xs`, hover `#8F5C1A`) | ลิงก์ลัด 2 อัน (`/spreads`, `/cards`) + `SacredNavDropdown` | ❌ |
-| `/readers` | [`readers/page.tsx:62`](../../src/app/%28th%29/readers/%28directory%29/page.tsx) | ❌ | breadcrumb `หน้าแรก / ปรึกษาแม่หมอตัวจริง` (ไม่ใช่ pill) — เส้นขอบใช้สี `#E4D8C4` ต่างจากหน้าอื่นที่ใช้ `#D5CEC2` | `SacredNavDropdown` | ❌ |
-| `/readers/[id]` | [`readers/[id]/page.tsx:60`](../../src/app/%28th%29/readers/[id]/page.tsx) | ❌ | breadcrumb 3 ชั้น | `SacredNavDropdown` | ❌ |
+| `/readers` | `readers/page.tsx:62` | ❌ | breadcrumb `หน้าแรก / ปรึกษาแม่หมอตัวจริง` (ไม่ใช่ pill) — เส้นขอบใช้สี `#E4D8C4` ต่างจากหน้าอื่นที่ใช้ `#D5CEC2` | `SacredNavDropdown` | ❌ |
+| `/readers/[id]` | `readers/[id]/page.tsx:60` | ❌ | breadcrumb 3 ชั้น | `SacredNavDropdown` | ❌ |
 
 #### หน้าที่ **ไม่มีเมนูหลักเลย** (คลิกเข้าจาก Google แล้วไปต่อไม่ได้)
 

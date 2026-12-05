@@ -12,6 +12,31 @@
 
 ---
 
+### 🗓️ 2026-12-05 (รอบ 365): ยก Next ปิดช่องโหว่ + เอารอบ 363–365 ขึ้นเว็บ (เจ้าของ "เช็คก่อนว่า อัปแล้วมีปัญหาไหม อัปทุกอย่างเลย และเอาขึ้นได้เลย")
+- **ช่องโหว่**: `npm audit` เจอ Next 16.0.0–16.4.4 ระดับ moderate 7 ข้อ (แคช `use cache` รั่วข้ามผู้ใช้ · คุกกี้ HttpOnly หลุดบน Edge · SVG ผ่านตัวย่อภาพ ฯลฯ)
+- **ลองคู่ next 16.5.0 + ตัวแปลง 1.20.20 ก่อน ➔ build ล้ม**: ตัวแปลงตั้งแต่ 1.20.16 บังคับ `assets.html_handling = "none"` เมื่อเปิด `run_worker_first` — ค่านี้ไม่จับ `/cards` ไปหา `cards/index.html` ของ Astro จึงไม่ยอมเปลี่ยน
+- **ใช้คู่ next 16.4.6 + `@opennextjs/cloudflare` 1.20.15** (รุ่นสุดท้ายที่ไม่มีกติกานั้น · รองรับ next ≥ 16.4.1) ➔ `npm audit --omit=dev` เหลือ 0
+- ตรวจใน worker จริงตามกฎ INC-0285: `build:worker` ผ่าน · `wrangler dev` (ถอดเฉพาะ binding AI ที่ต้องต่อ Cloudflare) ได้ 200 ทั้ง `/api/auth/me` `/reset-password` `/admin` `/api/bootstrap` และหน้า Astro · `/readers` 301 ไปหน้าแรก · `/en/cards` noindex · sitemap 228 URL ไม่มี `/en` และ `/readers` · webhook ไม่มีลายเซ็นตอบ 401 · log `StaticAssetsIncrementalCache ... read-only` มีเหมือนกันในรุ่นเดิม
+- ตรึงคู่ใหม่ใน `test-next-adapter-pair.ts` (`PROVEN_EXACT`) · หมายเหตุใน `.github/dependabot.yml` และ ADR-003
+- **ค้าง**: ยก next 16.5 ต้องแก้วิธีเสิร์ฟหน้า Astro ก่อน (ไม่ด่วน ช่องโหว่ปิดแล้วใน 16.4.6)
+
+### 🗓️ 2026-12-04 (รอบ 364): ถอดระบบปรึกษาแม่หมอและ Reader Studio ทั้งหมด (เจ้าของ "เอาปรึกษาแม่หมอออกไปเลย ไม่ได้ใช้แล้ว" · เลือก "ลบออกจากหน้าเว็บ + ปิด API" · Reader Studio "เอาออกด้วย")
+- **ลบ**: หน้า `src/app/(th)/readers/*` · `src/app/(th)/r/*` · API `api/marketplace/*` (ยกเว้น webhook) · `api/studio/*` · `api/admin/{readers,bookings,studio-pass}` · `api/cron/booking-reminders` · คอมโพเนนต์ `marketplace/` `readers/` `studio/` · แท็บแอดมิน "แม่หมอ" และ "การจอง" · `src/lib/studio` · `reader-auth.ts` · ไลบรารีจอง/คิว/คอล/รีวิว/คัดกรองใน `src/lib/marketplace` · workflow `booking-reminders.yml` · ด่าน `test-marketplace-readers` `test-reader-studio` · CSS `v3-readers` `v3-consult`
+- **เส้นเก่า**: `/readers` และ `/readers/*` เด้ง 301 ไปหน้าแรก (`public/_redirects`) · ถอดออกจาก sitemap และ `run_worker_first` · ลิงก์ทุกจุด (เมนูหัวเว็บ · หน้าแรก · บัญชี · หน้าผลอ่าน · แชทด่วน · about · llms.txt) ถอดแล้ว
+- **คงไว้**: webhook Stripe `/api/marketplace/payments/webhook` (แพ็กเกจเครดิตใช้ URL เดียวกัน ห้ามย้าย) — เงินของระบบที่ถอดแล้วเข้ามา บันทึกว่าจ่ายแต่ไม่ให้สิทธิ์ และ log เตือนให้คืนเงินเองใน Stripe (`legacy-orders.ts`) · ตาราง D1 ทุกตาราง (ประวัติการจ่าย) · bucket R2 `seertarot-studio` (ถอดแค่ binding)
+- **Worker**: ถอด `CALL_METRICS` · `STUDIO_BUCKET` · `STUDIO_PRO_PRICE_THB` จาก `wrangler.jsonc` · ด่าน smoke/uptime ที่เคยยิง `/readers` เปลี่ยนไปยิง `/reset-password` (หน้าที่ Worker เรนเดอร์เหมือนกัน)
+- ตรวจ: typecheck แอปและสคริปต์ผ่าน · `repo:verify` รอบเดียวรวมกับรอบ 363 ตามคำสั่ง
+- **ค้าง (เจ้าของ)**: **ยังไม่เอาขึ้น** (กิ่ง `claude/great-ride-34e7qi`) · ลบ secret ที่ไม่ใช้แล้วได้ตามสะดวก (รายชื่อใน PENDING_SETUP หัวข้อ 5–6)
+
+### 🗓️ 2026-12-04 (รอบ 363): ผลค้นหาร่วงหลัง Google November 2026 Core Update ➔ ถอด `/en` ออกจากดัชนี + ผู้เขียนบทความเป็นทีมงานจริง (เจ้าของส่งภาพ GSC "เกิดอะไรขึ้น" ➔ "ไปเช็ค ga4" ➔ "ต้องแก้ต้องปรับให้ตรงกับ google update ทำเลย" · เลือก "ถอด /en ออกจาก Google" + "เก็บหน้าแม่แบบไทยไว้" · "ยังไม่ต้องเอาขึ้นตอนทำเสร็จ" · "ตรวจรอบเดียว")
+- **ข้อมูล** (กดรัน workflow เอง 7 วัน · GSC run 47304118208 · GA4 run 47305260101): การแสดงผล ~1,790/วัน ➔ ~110/วัน (-94%) ตั้งแต่ ~27 พ.ย. ร่วงทุกหมวดพร้อมกัน · หน้าแรกอันดับ 10.7 ➔ 49.7 · แต่หน้าไทยอยู่ในดัชนี 225/229 · Googlebot คลานทุกวัน · sitemap 454 URL ตอบ 200 ครบ · robots/canonical ปกติ · ไม่มี deploy ช่วง 23–28 พ.ย. ➔ ไม่ใช่เว็บพัง เป็นการลดอันดับทั้งเว็บตาม Core Update (ปล่อย 10–24 พ.ย.) · GA4 7 วันเทียบ 7 วันก่อน: ผู้ใช้ -51% · ผู้ใช้ใหม่ -64% · Organic ~30 ➔ ~18 เซสชัน/วัน
+- **ถอดหน้าอังกฤษออกจากดัชนี** (สวิตช์เดียว `ENGLISH_INDEXABLE = false` ใน `src/lib/config/site.ts`): หน้า `/en/*` เป็น `noindex, follow` (`ROOT_ROBOTS` ใน `root-metadata.ts` · ใช้ทั้ง `(en)/layout.tsx` และ `BaseLayout.astro`) + canonical ของตัวเอง · `buildAlternates` ไม่ประกาศ hreflang · `sitemap.ts` มีแต่ URL ไทย · หน้าอังกฤษยังเปิดได้ ลิงก์สลับภาษายังใช้ได้ · robots.txt ไม่แตะ (ห้าม Disallow หน้าที่ noindex · INC-0228)
+  - เหตุผล: 227 จาก 454 URL เป็นฉบับแปลที่พาคนจาก Google มาราว 1–2 คลิก/วัน (ไทย ~60) — รอบนี้ Google ลดอันดับเว็บที่หน้าแม่แบบเยอะแต่คนใช้น้อย · เปิดกลับ = เปลี่ยนเป็น `true` ที่เดียว
+- **ผู้เขียนบทความ**: "แม่หมอแห่งวิหาร SeerTarot" (ชื่อสมมติ · JSON-LD `Person` ชี้หน้าแรก) ➔ "ทีมงาน SeerTarot" (`Organization` ชี้ `/about`) ทั้ง 30 บทความ · ไบไลน์บนหน้าเป็นลิงก์ไป `/about` · หน้ารวมบทความใช้ชื่อเดียวกัน (`articles.ts` · `article-helpers.ts` · `blog-detail.tsx` · `blog-index.tsx` · `ArticleReadingClient.tsx`)
+- **ไม่ทำรอบนี้** (เจ้าของเลือก): หน้าแม่แบบไทย ลัคนา/ราศีจันทร์ 24 หน้า + ไพ่ประจำราศี 12 หน้า คงไว้ในดัชนี
+- ตรวจ: `repo:verify` รอบเดียวตามคำสั่ง
+- **ค้าง**: เจ้าของดู GSC "การดำเนินการโดยเจ้าหน้าที่" (API เข้าไม่ถึง) · **ยังไม่เอาขึ้น** รอเจ้าของสั่ง (กิ่ง `claude/great-ride-34e7qi`) · หลังขึ้นแล้วส่ง sitemap ใหม่ (`seo-gsc.yml` เลือก submit_sitemap) · วัดผลรายงาน 2026-12-14 และหลัง Core Update ธ.ค. (ผลฟื้นของ Core Update มักเห็นในรอบอัปเดตถัดไป)
+
 ### 🗓️ 2026-11-11 (รอบ 362): หน้าใหม่ `/horoscope` ดูดวงรายวัน 12 ราศี (เจ้าของ "gsc seo ของเรา คำพวกดูดวงไม่ติดเลย" ➔ "ทำ 2 กับ 3 ได้เลย" = ทำหน้าดวงรายวัน 12 ราศี + ไม่แก้ title ซ้ำ)
 - **ข้อมูล**: ไฟล์ดิบ `gsc-report` ของ run 42594990497 (2026-11-09 · 28 วัน) ➔ คำที่มี "ดูดวง" 234 คำ อยู่หน้าแรก 145 คำ ทำคลิก 174 จาก 355 คลิกของคำไทย แต่เป็นคำยาวเกือบหมด · คำหลัก `ดูดวง` `ดูดวงรายวัน` `ดูดวงวันนี้` `ดูดวงความรัก` ไม่มีในรายงานเลย · `ดูดวงไพ่ยิปซี` 18.7 · title/H1/เนื้อหาของหน้าเราตรงคำอยู่แล้ว ต้นเหตุหลักอยู่นอกหน้าเว็บ (เว็บใหม่ · ลิงก์จากนอกเว็บ) — ตารางเต็มใน `SEO_INDEXING_LOG.md` หัวข้อ 2026-11-11
 - **เจอระหว่างทำ**: เครื่องไพ่รายวันของ 12 ราศีมีอยู่แล้ว (`ZodiacDaily` + `/api/daily-card/zodiac`) และหน้ารายราศี `/cards/zodiac/<ราศี>` ใช้ title "ดูดวงราศี…วันนี้ ไพ่ยิปซี" อยู่แล้ว ➔ **สร้างหน้ารวมหน้าเดียว ไม่สร้างหน้ารายราศีซ้ำ** (ถ้าสร้างจะแย่งคำกันเองแบบรอบ 360)

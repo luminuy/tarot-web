@@ -73,7 +73,7 @@ export interface SwEnv {
 }
 
 /** หน้าที่ผู้ใช้อาจอยู่กลางงานสด — การรีโหลดเองทำให้สาย/ฟอร์ม/แชทหลุด (A5-03) */
-const LIVE_PATH_PREFIXES = ["/readers", "/reading", "/read"] as const;
+const LIVE_PATH_PREFIXES = ["/reading", "/read"] as const;
 
 export function isLivePath(pathname: string): boolean {
   const path = pathname.startsWith("/en/") ? pathname.slice(3) : pathname;

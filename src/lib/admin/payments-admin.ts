@@ -8,7 +8,7 @@
  */
 
 import { getAppDB } from "@/lib/platform/db";
-import { STUDIO_PASS_ORDER_PREFIX } from "@/lib/studio/plan";
+import { STUDIO_PASS_ORDER_PREFIX } from "@/lib/marketplace/legacy-orders";
 
 import type { Product } from "./executive-report";
 

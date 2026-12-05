@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 
 import { BxBack, BxChips, BxFan, BxStat, BxStrip, Ui2Bento, type Ui2BentoTile } from "@/components/ui2/Ui2Blocks";
 
-export type Ui2NextKey = "spreads" | "daily" | "journal" | "questions" | "cards" | "birth" | "natal" | "pick" | "readers";
+export type Ui2NextKey = "spreads" | "daily" | "journal" | "questions" | "cards" | "birth" | "natal" | "pick";
 
 type Size = NonNullable<Ui2BentoTile["size"]>;
 
@@ -139,16 +139,6 @@ function tile(key: Ui2NextKey, isEn: boolean, size: Size): Ui2BentoTile {
         title: t("ไพ่หนึ่งกอง", "a card"),
         href: p("/pick-a-card"),
         visual: back(t("ตั้งใจถาม แล้วเลือกกองที่ดึงดูดคุณ", "Hold your question and choose the pile that calls to you.")),
-      };
-    case "readers":
-      return {
-        key,
-        size,
-        lead: t("คุย", "Talk"),
-        title: t("กับแม่หมอตัวจริง", "with a real reader"),
-        /* /readers มีแต่ภาษาไทย (หน้า Next) — หน้าอังกฤษก็ลิงก์ไปที่เดียวกัน */
-        desc: t("อยากคุยกับคนจริง ๆ จองเวลากับแม่หมอที่เปิดรับได้เลย", "Book a session with a human reader when you want to talk it through."),
-        go: { href: "/readers", label: t("ดูแม่หมอทั้งหมด", "See all readers") },
       };
   }
 }

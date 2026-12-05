@@ -51,8 +51,6 @@ export const METRIC = {
   pwaInstallShown: "pwa_install_shown",
   pwaInstallAccepted: "pwa_install_accepted",
   questionAskNow: "question_ask_now",
-  studioDraftAi: "studio_draft_ai",
-  studioPassGranted: "studio_pass_granted",
   injectionCooldown: "ai_injection_cooldown",
   retryBudgetExhausted: "ai_retry_budget_exhausted",
   safetyAiModelError: "safety_ai_model_error",
@@ -197,8 +195,6 @@ export interface StatsSummary {
     installAccepted: number;
     installPct: number | null;
     questionAskNow: number;
-    studioDraftAi: number;
-    studioPassGranted: number;
     journalViews: CountRow[];
   };
   /** ชั้นความปลอดภัย AI (แทร็ก S) */
@@ -303,8 +299,6 @@ export function summarize(doc: Counters | null | undefined): StatsSummary {
       installAccepted: v(METRIC.pwaInstallAccepted),
       installPct: pctOf(v(METRIC.pwaInstallAccepted), v(METRIC.pwaInstallShown)),
       questionAskNow: v(METRIC.questionAskNow),
-      studioDraftAi: v(METRIC.studioDraftAi),
-      studioPassGranted: v(METRIC.studioPassGranted),
       journalViews: rows(d, PREFIX.journalView),
     },
     aiSecurity: {

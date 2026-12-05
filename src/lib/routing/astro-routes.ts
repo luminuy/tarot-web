@@ -42,7 +42,7 @@ export const ASTRO_ROUTE_PREFIXES = [
   "/pick-a-card",
   /* ❓ หน้าคำถาม 20 หน้า + หน้ารวม (REFLECTION_JOURNAL_PLAN 1.11) */
   "/questions",
-  /* หน้าดูดวงรายผัง `/read/<ผัง>` — ⚠️ ไม่ชน `/reading` (เทียบด้วย `/read/` มีทับท้าย) และไม่ชน `/readers` ของ Next */
+  /* หน้าดูดวงรายผัง `/read/<ผัง>` — ⚠️ ไม่ชน `/reading` (เทียบด้วย `/read/` มีทับท้าย) และไม่ชน `/readers` (เส้นเก่า เด้ง 301 ที่ `public/_redirects`) */
   "/read",
   /* 📖 นิยาย `/novel` + รายบท `/novel/<เลขบท>` — ภาษาไทยอย่างเดียว (เจ้าของ 2026-10-27) */
   "/novel",

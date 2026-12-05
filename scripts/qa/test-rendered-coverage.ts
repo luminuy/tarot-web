@@ -48,12 +48,8 @@ const check = (label: string, ok: boolean, detail?: string) => {
  * ⚠️ เติมรายการนี้ได้เฉพาะเมื่อมีเหตุผลที่อธิบายได้ว่าทำไมหน้านั้นถึงไม่ถูก prerender
  *    ห้ามเติมเพื่อให้ด่านเขียวเฉย ๆ — จุดประสงค์ทั้งหมดของด่านนี้คือจับหน้าที่หายไป
  */
-const DYNAMIC_ROUTES: Array<{ route: string; reason: string }> = [
-  {
-    route: "/readers",
-    reason: "หน้ารวมแม่หมอตัวจริงเป็น ƒ Dynamic — ดึงรายชื่อจาก D1 ตอนมีคำขอ จึงไม่มีไฟล์ตอนบิลด์",
-  },
-];
+// (เดิมมี `/readers` หน้ารวมแม่หมอ — ถอดพร้อมระบบปรึกษาแม่หมอ 2026-12-04)
+const DYNAMIC_ROUTES: Array<{ route: string; reason: string }> = [];
 
 console.log("\n🗺️  ตรวจความครบถ้วนของหน้าที่เรนเดอร์จริง (sitemap ↔ HTML)\n");
 

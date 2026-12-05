@@ -194,13 +194,6 @@ export type TarotAnalyticsEvent =
       };
     }
   | {
-      name: "reader_consult_click";
-      params?: {
-        reader_id?: string;
-        source: "stream_end" | "directory" | "profile";
-      };
-    }
-  | {
       name: "card_detail_view";
       params: {
         card_id: string;
@@ -350,11 +343,6 @@ export function trackEvent<T extends TarotAnalyticsEvent>(
       if (name === "reading_complete") {
         window.fbq("track", "ViewContent", {
           content_name: "Tarot Reading Completed",
-          ...payload,
-        });
-      } else if (name === "reader_consult_click") {
-        window.fbq("track", "Contact", {
-          content_name: "Human Reader Consultation",
           ...payload,
         });
       } else if (name === "tarot_session_start") {

@@ -55,14 +55,6 @@ const ContentEditor = dynamic(() => import("@/components/admin/ContentEditor"), 
   ssr: false,
   loading: () => <AdminLoading label="กำลังโหลดตัวแก้เนื้อหา…" />,
 });
-const ReadersManager = dynamic(() => import("@/components/admin/ReadersManager"), {
-  ssr: false,
-  loading: () => <AdminLoading label="กำลังโหลดรายชื่อหมอดู…" />,
-});
-const StudioPassPricing = dynamic(() => import("@/components/admin/StudioPassPricing"), {
-  ssr: false,
-  loading: () => <AdminLoading label="กำลังโหลดราคาแพ็กเกจ AI ช่วยเขียน…" />,
-});
 const EntitlementAdmin = dynamic(() => import("@/components/admin/EntitlementAdmin"), {
   ssr: false,
   loading: () => <AdminLoading label="กำลังโหลดสิทธิ์และโควตา…" />,
@@ -74,10 +66,6 @@ const MembersPanel = dynamic(() => import("@/components/admin/MembersPanel"), {
 const FeedbackPanel = dynamic(() => import("@/components/admin/FeedbackPanel"), {
   ssr: false,
   loading: () => <AdminLoading label="กำลังโหลดความเห็นจากผู้ใช้…" />,
-});
-const BookingsAdmin = dynamic(() => import("@/components/admin/BookingsAdmin"), {
-  ssr: false,
-  loading: () => <AdminLoading label="กำลังโหลดการจองและการเงิน…" />,
 });
 const RedeemCodesManager = dynamic(() => import("@/components/admin/RedeemCodesManager"), {
   ssr: false,
@@ -102,8 +90,6 @@ type TabId =
   | "redeem"
   | "entitlement"
   | "content"
-  | "readers"
-  | "bookings"
   | "payments"
   | "health"
   | "audit";
@@ -116,7 +102,7 @@ interface NavItem {
   /** คำอธิบายเต็มบนหัวหน้า */
   description: string;
   /** ตัวเลขเตือนจาก `/api/admin/nav-badges` */
-  badge?: { key: "refundDue" | "pendingReaders" | "newFeedback"; tone: "alert" | "watch" | "info"; label: string };
+  badge?: { key: "newFeedback"; tone: "alert" | "watch" | "info"; label: string };
   /** คำค้นเสริมของช่องค้นหาเมนู (Ctrl+K) */
   keywords?: string;
   /** "วิธีใช้หน้านี้" — 2–4 บรรทัด ภาษาคน บอกว่าทำอะไรได้และเริ่มตรงไหน */
@@ -129,7 +115,7 @@ interface NavSection {
 }
 
 /**
- * เมนูจัดตามงานที่ทำจริง เรียงจากสิ่งที่เปิดบ่อยที่สุด: ดูตัวเลข ➔ เงินและแม่หมอ ➔ ลูกค้า ➔ ตั้งค่าเว็บ
+ * เมนูจัดตามงานที่ทำจริง เรียงจากสิ่งที่เปิดบ่อยที่สุด: ดูตัวเลข ➔ เงิน ➔ ลูกค้า ➔ ตั้งค่าเว็บ
  * ชื่อเมนูเป็นภาษาคน (ไม่ใช่ชื่อระบบ) + คำอธิบายสั้นใต้ทุกเมนู + ตัวเลขเตือนเรื่องที่รอทำ
  * ⚠️ `id` คือค่าใน URL `?tab=` — เปลี่ยนชื่อเมนูได้ แต่ห้ามเปลี่ยน id (ลิงก์ที่บุ๊กมาร์กไว้จะพัง)
  */
@@ -161,32 +147,15 @@ const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
-    group: "เงินและแม่หมอ",
+    group: "เงิน",
     items: [
       {
         id: "payments",
         label: "รายการชำระเงิน",
         short: "ทุกการจ่ายเงิน ค้นหา เปิดใน Stripe",
-        description: "ทุกการจ่ายเงินทุกสินค้า (แพ็กเติมรอบ · ปรึกษาแม่หมอ · AI ช่วยเขียน) — กรองสถานะ ค้นด้วยเลขคำสั่งซื้อ เปิดรายการใน Stripe",
+        description: "ทุกการจ่ายเงินทุกสินค้า (แพ็กเติมรอบ · รายการเก่าของปรึกษาแม่หมอและ AI ช่วยเขียนที่ปิดไปแล้ว) — กรองสถานะ ค้นด้วยเลขคำสั่งซื้อ เปิดรายการใน Stripe",
         help: ["ค่าเริ่มต้นแสดงเฉพาะเงินจริง เลือก รายการทดสอบ ถ้าต้องการดูรายการทดสอบ", "ค้นด้วยเลขคำสั่งซื้อ รหัสผู้ใช้ หรือรหัส Stripe แบบตรงตัว", "กด เปิดใน Stripe เพื่อคืนเงินหรือดูรายละเอียดบัตร"],
         keywords: "stripe order คำสั่งซื้อ ธุรกรรม ใบเสร็จ ซื้อ แพ็ก",
-      },
-      {
-        id: "bookings",
-        label: "การจองและการเงิน",
-        short: "เงินต้องคืน การจอง ยอดโอนให้แม่หมอ",
-        description: "เงินที่ต้องคืน · รายการจอง · ยอดที่ต้องโอนให้แม่หมอ · รีวิว",
-        help: ["แท็บ ต้องทำ คือเงินที่ต้องคืนลูกค้า ควรว่างทุกวัน", "แท็บ ยอดโอนให้แม่หมอ ใช้ตอนโอนเงินรอบเดือน", "แท็บ รีวิว ซ่อนรีวิวที่ไม่เหมาะสมได้ทันที"],
-        badge: { key: "refundDue", tone: "alert", label: "รายการเงินที่ต้องคืนลูกค้า" },
-        keywords: "คืนเงิน refund โอนเงินแม่หมอ รีวิว นัด",
-      },
-      {
-        id: "readers",
-        label: "แม่หมอพาร์ทเนอร์",
-        short: "รับสมัคร ตรวจ และจัดการโปรไฟล์",
-        description: "รับสมัคร ตรวจสอบ และจัดการโปรไฟล์หมอดูตัวจริง · ราคาแพ็กเกจ AI ช่วยเขียน",
-        help: ["แท็บสถานะด้านบนกรองรายชื่อ แท็บ รอตรวจ คือใบสมัครที่ต้องอนุมัติ", "ในการ์ดแต่ละคนมีปุ่มส่งลิงก์แผงแม่หมอ แก้ข้อมูล และหยุดรับลูกค้า", "หมวด ราคา AI ช่วยเขียน ตั้งราคาปกติและราคาพิเศษรายคน"],
-        badge: { key: "pendingReaders", tone: "watch", label: "แม่หมอรอตรวจใบสมัคร" },
       },
     ],
   },
@@ -284,8 +253,6 @@ function TabIcon({ id, className = "w-4 h-4" }: { id: TabId; className?: string 
       "M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z",
     content:
       "M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10",
-    readers: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z",
-    bookings: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z",
     health: "M13 10V3L4 14h7v7l9-11h-7z",
   };
   return (
@@ -327,26 +294,6 @@ function NavBadge({ item, badges }: { item: NavItem; badges: NavBadges | null })
   );
 }
 
-const READER_SUBS = ["list", "pricing"] as const;
-
-/** แม่หมอพาร์ทเนอร์: รายชื่อ (ตรวจ อนุมัติ ส่งลิงก์) กับราคาแพ็กเกจ AI ช่วยเขียน แยกเป็นสองหมวด */
-function ReadersPage() {
-  const [sub, setSub] = useSubTab(READER_SUBS);
-  return (
-    <div className="space-y-6">
-      <AdminSubTabs
-        label="หมวดแม่หมอพาร์ทเนอร์"
-        active={sub}
-        onChange={setSub}
-        tabs={[
-          { id: "list", label: "รายชื่อแม่หมอ", hint: "ตรวจ อนุมัติ ส่งลิงก์ แก้ข้อมูล" },
-          { id: "pricing", label: "ราคา AI ช่วยเขียน", hint: "ราคาปกติและราคาพิเศษรายคน" },
-        ]}
-      />
-      {sub === "list" ? <ReadersManager /> : <StudioPassPricing />}
-    </div>
-  );
-}
 
 const HEALTH_SUBS = ["system", "ai"] as const;
 
@@ -614,8 +561,6 @@ function AdminContent() {
               {activeTab === "redeem" && <RedeemCodesManager />}
               {activeTab === "entitlement" && <EntitlementAdmin />}
               {activeTab === "content" && <ContentEditor />}
-              {activeTab === "readers" && <ReadersPage />}
-              {activeTab === "bookings" && <BookingsAdmin />}
               {activeTab === "payments" && <PaymentsPanel />}
               {activeTab === "audit" && <AuditLogPanel />}
               {activeTab === "health" && (

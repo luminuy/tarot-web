@@ -8,10 +8,9 @@ import {
 } from "@/lib/marketplace/payment-gateway";
 import { applyGatewayRefund } from "@/lib/marketplace/refund-sync";
 import { updatePaymentStatus } from "@/lib/marketplace/payments.repo";
-import { handleFailedConsultationPayment, settleConsultationPayment } from "@/lib/marketplace/booking.repo";
 import { getAppDB } from "@/lib/platform/db";
 import { getCreditPackageById } from "@/lib/entitlement/packages";
-import { grantStudioPass, isStudioPassOrder } from "@/lib/studio/plan";
+import { isLegacyStudioPassOrder } from "@/lib/marketplace/legacy-orders";
 import { grantBonus } from "@/lib/entitlement/entitlement";
 import {
   decidePurchaseGrant,
@@ -23,6 +22,9 @@ export const runtime = "nodejs";
 
 /**
  * POST /api/marketplace/payments/webhook - รับ Webhook ยืนยันการชำระเงินจาก Stripe
+ *
+ * ⚠️ เส้นนี้ใช้กับ "เติมรอบดูดวง" ด้วย — ห้ามย้าย/ลบ แม้ระบบปรึกษาแม่หมอและ Reader Studio
+ *    จะถูกถอดออกไปแล้ว (2026-12-04) เพราะ URL นี้ตั้งไว้ในแดชบอร์ด Stripe
  *
  * ตั้งใน Stripe Dashboard ➔ Developers ➔ Webhooks ให้ส่ง 4 event นี้มาที่เส้นนี้:
  * `checkout.session.completed` · `checkout.session.async_payment_succeeded`
@@ -110,22 +112,18 @@ export async function POST(request: Request) {
     }
 
     /*
-     * 📅 ค่าปรึกษาแม่หมอ (แถวมี ticket_id) ➔ จุดเดียวที่เปลี่ยน "เงินเข้า" เป็น "ได้นัด"
-     * ที่นั่งหลุด/จ่ายซ้ำ/ยกเลิกไปก่อน ➔ settle คืนเงินให้เองอัตโนมัติ (เงินเข้าแล้วต้องจบที่นัดหรือเงินคืนเสมอ)
-     * คืนเงินไม่สำเร็จ = ตอบ 500 ให้ Stripe ยิงซ้ำ (refund ใช้กุญแจกันซ้ำ เรียกกี่รอบก็คืนครั้งเดียว)
+     * 📅 ค่าปรึกษาแม่หมอ / 🎫 บัตรผ่าน Reader Studio — สองระบบนี้ถอดออกแล้ว (2026-12-04)
+     * ไม่ควรมีเงินเข้าใหม่ ถ้ามี (คนค้างหน้าจ่ายเงินไว้) ➔ บันทึกสถานะเงินอย่างเดียว ไม่ให้อะไร
+     * และเขียน log ให้แอดมินคืนเงินเองจากแดชบอร์ด Stripe · ตอบ 2xx ไม่งั้น Stripe ยิงซ้ำไม่จบ
      */
-    if (paymentRow.ticket_id) {
+    if (paymentRow.ticket_id || isLegacyStudioPassOrder(orderIdOfPaymentRow(paymentRow))) {
       if (event.outcome === "paid") {
-        const state = await settleConsultationPayment(paymentRow.id, { webhookLog: rawBody, email: event.charge.email });
-        if (state === "refund_failed") {
-          return NextResponse.json({ error: "คืนเงินไม่สำเร็จ", state }, { status: 500 });
-        }
-        return NextResponse.json({ received: true, status: state });
+        await updatePaymentStatus(paymentRow.id, "paid", { providerRef: chargeId, webhookLog: rawBody });
+        console.error("[Payment Webhook] เงินเข้าระบบที่ถอดไปแล้ว — ต้องคืนเงินเองใน Stripe", { paymentId: paymentRow.id });
+      } else if (event.outcome === "failed" && paymentRow.status !== "paid") {
+        await updatePaymentStatus(paymentRow.id, "failed", { providerRef: chargeId, webhookLog: rawBody });
       }
-      if (event.outcome === "failed") {
-        await handleFailedConsultationPayment(paymentRow.id, rawBody);
-      }
-      return NextResponse.json({ received: true, status: "processed" });
+      return NextResponse.json({ received: true, status: "retired_product" });
     }
 
     if (event.outcome === "paid") {
@@ -133,16 +131,6 @@ export async function POST(request: Request) {
         providerRef: chargeId,
         webhookLog: rawBody,
       });
-
-      // 🎫 บัตรผ่านสตูดิโอแม่หมอ (`stp_...`) — ให้วันครั้งเดียวต่อคำสั่งซื้อ · เขียนไม่ลง = 500 ให้ Stripe ยิงซ้ำ
-      const passOrderId = orderIdOfPaymentRow(paymentRow);
-      if (isStudioPassOrder(passOrderId)) {
-        const granted = await grantStudioPass(passOrderId!);
-        if (granted === "failed") {
-          return NextResponse.json({ error: "บันทึกแพ็กเกจ AI ช่วยเขียนไม่สำเร็จ", orderId: passOrderId }, { status: 500 });
-        }
-        return NextResponse.json({ received: true, status: "paid", studioPass: granted });
-      }
 
       // 💎 เติมโควตาเปิดไพ่ให้ทันทีที่การชำระเงินได้รับการยืนยันจากเกตเวย์
       // ---------------------------------------------------------------------

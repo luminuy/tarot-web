@@ -161,12 +161,6 @@ assert(
   "บทความสำหรับผู้เริ่มต้นต้องมี 'เรียนไพ่ยิปซีฟรี' ใน keywords",
 );
 
-const readersPagePath = path.join(process.cwd(), "src/app/(th)/readers/(directory)/page.tsx");
-const readersContent = fs.readFileSync(readersPagePath, "utf-8");
-assert(
-  readersContent.includes("หมอดูไพ่ยิปซี"),
-  "readers/page.tsx metadata ต้องมีคำว่า 'หมอดูไพ่ยิปซี'",
-);
 
 // 6. Rule 2: Zero Sparkle / Star Emojis in Wave 4 files
 const wave4Files = [

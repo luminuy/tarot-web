@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { deviceFamily } from "@/lib/marketplace/call-metrics";
+import { deviceFamily } from "@/lib/observability/device-family";
 import { INP_REPORT_THRESHOLD_MS, TOKEN_PATTERN, type InpReport } from "@/lib/observability/inp-reporter";
 import type { AppAnalyticsDataset } from "@/lib/platform/cf";
 

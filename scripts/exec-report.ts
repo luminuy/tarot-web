@@ -97,7 +97,7 @@ function render(r: Report, b: NavBadges): string {
   push(`- เงินที่ต้องคืนลูกค้า: ${b.refundDue == null ? "อ่านไม่ได้" : `${b.refundDue} รายการ`}${r.revenue.refundDue ? ` · ${n(r.revenue.refundDue.thb, " บาท")}` : ""}`);
   push(`- จ่ายเงินแล้วให้สิทธิ์ไม่สำเร็จ: ${cmp(o.purchaseGrantFailed)}`);
   push(`- ชนเพดานงบ AI: ${cmp(o.aiCapHit)}`);
-  push(`- แม่หมอรอตรวจใบสมัคร: ${n(b.pendingReaders)} · ความเห็นใหม่ 7 วัน: ${n(b.newFeedback)}`);
+  push(`- ความเห็นใหม่ 7 วัน: ${n(b.newFeedback)}`);
   push(`- Stripe: ${b.stripeMode === "live" ? "เงินจริง" : b.stripeMode === "test" ? "โหมดทดสอบ (ยังไม่ใช่เงินจริง)" : "ยังไม่ได้ตั้งค่า"}`);
   push();
   push("## รายได้ (เงินจริงเท่านั้น)");

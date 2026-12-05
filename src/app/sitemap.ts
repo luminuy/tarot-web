@@ -7,7 +7,7 @@ import { ZODIAC_SIGNS } from "@/data/zodiac";
 import { QUESTIONS } from "@/data/questions";
 import { NOVEL, NOVEL_PATH } from "@/data/novel";
 import { HOROSCOPE_PATH, ZODIAC_INDEX_PATH, zodiacSignPath } from "@/lib/tarot/zodiac";
-import { localizedUrl, SITE_ORIGIN } from "@/lib/config/site";
+import { ENGLISH_INDEXABLE, localizedUrl, SITE_ORIGIN } from "@/lib/config/site";
 import { hasEnglishTwin } from "@/lib/i18n/paths";
 import { articleModifiedAt, questionModifiedAt, SITE_TEMPLATE_UPDATED_AT } from "@/lib/seo/lastmod";
 
@@ -171,13 +171,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      // /readers ถูกลิงก์จากเมนูหลักทุกหน้าและไม่ได้ถูก robots กัน แต่เคยตกหล่นจาก sitemap
-      url: `${baseUrl}/readers`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    {
       /* หน้าความน่าเชื่อถือ — Google มองหา "ใครรับผิดชอบเว็บนี้" เป็นสัญญาณหลัก
          ในเว็บที่ให้คำแนะนำเกี่ยวกับชีวิต จึงให้ priority สูงกว่าหน้านโยบาย */
       url: `${baseUrl}/about`,
@@ -314,6 +307,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
  * หน้าที่ไม่มีฝาแฝด (เช่น `/blog/*`) จะไม่ถูกแตะเลย และไม่มี `alternates` ติดไปด้วย
  */
 function withEnglishTwins(routes: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
+  // หน้าอังกฤษถูกถอดออกจากดัชนี (ดู `ENGLISH_INDEXABLE`) ➔ sitemap มีแต่ URL ไทย ไม่มี hreflang
+  if (!ENGLISH_INDEXABLE) return routes;
+
   const output: MetadataRoute.Sitemap = [];
 
   for (const route of routes) {

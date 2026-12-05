@@ -466,7 +466,7 @@ export function LoveOneCardClient() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <Link
                 href="/spreads/love"
                 className="altar-card-porcelain !rounded-xl group p-4 transition duration-300 hover:-translate-y-0.5 block"
@@ -501,22 +501,6 @@ export function LoveOneCardClient() {
                 </p>
               </Link>
 
-              <Link
-                href="/readers"
-                className="altar-card-porcelain !rounded-xl group p-4 transition duration-300 hover:-translate-y-0.5 block"
-              >
-                <div className="glass-chip text-[10px] font-serif-th font-semibold px-2 py-0.5 text-[#5E5240] inline-block mb-2">
-                  Personal Readers
-                </div>
-                <div className="text-sm font-serif-th font-bold text-ink group-hover:text-gold-ink transition-colors">
-                  {isEnglish ? "Consult Professional Readers" : "ปรึกษาแม่หมอตัวจริง"}
-                </div>
-                <p className="text-xs font-sans text-muted leading-relaxed mt-1">
-                  {isEnglish
-                    ? "Schedule a 1-on-1 session with an experienced practitioner for bespoke inquiry."
-                    : "นัดหมายพูดคุยกับนักพยากรณ์มืออาชีพเพื่อเจาะลึกคำถามเฉพาะตัว"}
-                </p>
-              </Link>
             </div>
           </div>
         }

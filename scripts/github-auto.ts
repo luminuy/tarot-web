@@ -107,11 +107,6 @@ export const CHECKS: { label: string; cmd: string; args: string[] }[] = [
     args: ["scripts/verify-shuffle-parity.ts"],
   },
   {
-    label: "🔮 Marketplace แม่หมอและการปกป้องข้อมูล (D1 / PDPA)",
-    cmd: TSX,
-    args: ["scripts/qa/test-marketplace-readers.ts"],
-  },
-  {
     label: "📖 สมุดบันทึกดวงชะตา & User Retention Sync (D1 / SQLite)",
     cmd: TSX,
     args: ["scripts/qa/test-journal-sync.ts"],
@@ -487,7 +482,6 @@ export const CHECKS: { label: string; cmd: string; args: string[] }[] = [
   { label: "🛡 ความปลอดภัย AI (ซ่อน PII · คำสั่งแฝง · รั่ว prompt · บัญชีโทเคน)", cmd: TSX, args: ["scripts/qa/test-ai-security.ts"] },
   { label: "📏 วัดคุณภาพ AI (ชั้นตรวจด้วยโค้ด · snapshot · ผู้ตัดสินสลับ · gate)", cmd: TSX, args: ["scripts/qa/test-ai-eval.ts"] },
   { label: "❓ หน้าคำถาม 20 หน้า × 2 ภาษา", cmd: TSX, args: ["scripts/qa/test-question-pages.ts"] },
-  { label: "🪶 Reader Studio (แยกข้อมูลรายแม่หมอ · DPA · ลิงก์ส่วนตัว · ส่งออก/ลบ)", cmd: TSX, args: ["scripts/qa/test-reader-studio.ts"] },
   {
     label: "🪐 ผังดวงกำเนิด (ดาวเทียบ NASA JPL · ลัคนา/เรือนตรวจด้วยเรขาคณิต · เขตเวลาย้อนหลัง · ตัวคำนวณไม่ติดบันเดิลแรก · ข้อมูลเกิดไม่ออกจากเครื่อง)",
     cmd: TSX,

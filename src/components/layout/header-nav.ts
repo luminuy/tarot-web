@@ -221,12 +221,6 @@ export function headerNav(isEn: boolean): HeaderNav {
             },
           ]),
       {
-        label: isEn ? "Consult a reader" : "ปรึกษาแม่หมอ",
-        href: "/readers",
-        sublabel: isEn ? "Book a session with a real reader" : "จองคิวคุยกับแม่หมอตัวจริง",
-        cardId: "major-02",
-      },
-      {
         label: isEn ? "Pricing" : "ราคา",
         href: "/pricing",
         sublabel: isEn ? "Free daily · pay once, no subscription" : "ดูฟรีทุกวัน · เติมรอบจ่ายครั้งเดียว",

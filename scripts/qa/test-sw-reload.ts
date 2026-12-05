@@ -264,8 +264,8 @@ check("http บนโดเมนจริง ลงทะเบียนไม�
 {
   const swSrc = fs.readFileSync(path.join(ROOT, "public/sw.js"), "utf-8");
   check(
-    "A5-01: /readers/studio และ /r/ อยู่ในรายการ Network-Only",
-    swSrc.includes('url.pathname.startsWith("/readers/studio")') && swSrc.includes('url.pathname.startsWith("/r/")'),
+    "A5-01: /reset-password (โทเคนใน URL) อยู่ในรายการ Network-Only",
+    swSrc.includes('url.pathname.startsWith("/reset-password")'),
   );
   const fnSrc = /function isCacheableNavigation\([\s\S]*?\n}\n/.exec(swSrc)?.[0];
   check("A5-01: sw.js มีตัวตัดสิน isCacheableNavigation", Boolean(fnSrc));
@@ -274,7 +274,7 @@ check("http บนโดเมนจริง ลงทะเบียนไม�
     const page = (cc?: string) => new Response("<html></html>", { status: 200, headers: cc ? { "cache-control": cc } : {} });
     const at = (p: string) => new URL(p, "https://seertarot.net");
     check("A5-01: หน้าสาธารณะยังเก็บแคชได้ (ออฟไลน์ใช้ได้)", decide(at("/cards"), page("public, max-age=0, must-revalidate")));
-    check("A5-01: URL มีโทเคนใน query ไม่เก็บ", !decide(at("/readers/x?id=1&token=abc"), page()));
+    check("A5-01: URL มีโทเคนใน query ไม่เก็บ", !decide(at("/x?id=1&token=abc"), page()));
     check("A5-01: หน้าที่ตอบ no-store/private ไม่เก็บ", !decide(at("/x"), page("private, no-cache, no-store")) && !decide(at("/x"), page("private")));
     check("A5-01: คำตอบที่ไม่ใช่ 200 ไม่เก็บ", !decide(at("/cards"), new Response("", { status: 404 })));
   }
@@ -351,7 +351,7 @@ function passiveScenario(opts: { busy: boolean; hidden: boolean }) {
   early.teardown();
   check("A5-03: teardown ถอดตัวจับ 'แท็บถูกซ่อน' ด้วย", early.hiddenListeners === 0);
 
-  for (const p of ["/readers/room/abc", "/readers/queue/1", "/reading/chat", "/en/reading/chat", "/read/three", "/readers"]) {
+  for (const p of ["/reading/chat", "/en/reading/chat", "/read/three"]) {
     check(`A5-03: ${p} นับเป็นหน้าใช้งานสด`, isLivePath(p));
   }
   for (const p of ["/cards", "/spreads", "/en/cards/major-00", "/", "/blog/x"]) {

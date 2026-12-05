@@ -55,11 +55,16 @@ const PROVEN_PAIR = { nextMajor: 16, adapterMajor: 1 } as const;
  *
  * 📌 เปลี่ยนคู่เมื่อไรต้องทำครบ 3 ข้อก่อนแก้ค่าข้างล่าง:
  *    1. `npm run build:worker` ผ่าน
- *    2. `npx wrangler dev` (หรือ `npm run preview:worker`) แล้วยิง `/api/auth/me` กับ `/readers` ได้ 200
+ *    2. `npx wrangler dev` (หรือ `npm run preview:worker`) แล้วยิง `/api/auth/me` กับ `/reset-password` ได้ 200
  *    3. จดวันที่ที่ลองไว้ในคอมเมนต์นี้
- * ยืนยันล่าสุด: next 16.4.2 + @opennextjs/cloudflare 1.20.12 — ยืนยันบน production 2026-10-18/19 หลังแก้ INC-0285
+ * ยืนยันล่าสุด: next 16.4.6 + @opennextjs/cloudflare 1.20.15 — 2026-12-05 `build:worker` ผ่าน · `wrangler dev` ยิง
+ *   /api/auth/me · /reset-password · /admin · /api/bootstrap · หน้า Astro ได้ 200 (ปิดช่องโหว่ Next 16.0.0–16.4.4)
+ *   (คู่ก่อนหน้า next 16.4.2 + 1.20.12 ยืนยันบน production 2026-10-18/19 หลังแก้ INC-0285)
+ * ⛔ ตัวแปลง ≥ 1.20.16 (ที่รองรับ next 16.5) build ล้มตั้งใจ: บังคับ `assets.html_handling = "none"` เมื่อเปิด
+ *   run_worker_first — ค่านี้ทำให้ `/cards` ไม่เจอ `cards/index.html` ของ Astro = หน้า Astro ทั้งเว็บเข้าไม่ได้
+ *   จะยกต้องย้ายหน้า Astro ไปเสิร์ฟผ่าน Worker หรือแก้วิธีจับ URL ก่อน
  */
-const PROVEN_EXACT = { next: "16.4.2", adapter: "1.20.12" } as const;
+const PROVEN_EXACT = { next: "16.4.6", adapter: "1.20.15" } as const;
 
 let failed = 0;
 const check = (label: string, ok: boolean, detail?: string) => {
