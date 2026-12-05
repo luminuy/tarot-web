@@ -16,6 +16,8 @@ updates:
     #    บิลด์และชุดตรวจผ่านหมด เพราะพังตอนรันใน worker เท่านั้น — ห้าม dependabot ยกรุ่น minor/major ของ Next เอง
     #    ยก Next ด้วยมือคู่กับ OpenNext แล้วลอง `opennextjs-cloudflare build` + `wrangler dev` ยิง /api/auth/me ก่อนทุกครั้ง
     #    (2026-10-18 ยกด้วยมือแล้ว: next 16.4.2 + @opennextjs/cloudflare 1.20.12 ซึ่งรองรับ 16.4 · ตรึงแบบ exact ทั้งคู่)
+    #    (2026-12-05 ยกด้วยมือ: next 16.4.6 + @opennextjs/cloudflare 1.20.15 ปิดช่องโหว่ Next 16.0.0–16.4.4
+    #     ⛔ ตัวแปลง ≥ 1.20.16 บังคับ assets.html_handling = "none" ซึ่งทำหน้า Astro ทั้งเว็บเข้าไม่ได้ — ยังห้ามยก)
     #
     # 🔒 A10-02: INC-0285 เป็นปัญหา "คู่" next ↔ @opennextjs/cloudflare ไม่ใช่ตัวใดตัวเดียว
     #    ตัวแปลงตรึง exact ไว้ ห้าม dependabot ยกรุ่นเอง (ยกด้วยมือคู่กับ next แล้วลองรันใน worker เสมอ)

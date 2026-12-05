@@ -12,6 +12,14 @@
 
 ---
 
+### 🗓️ 2026-12-05 (รอบ 365): ยก Next ปิดช่องโหว่ + เอารอบ 363–365 ขึ้นเว็บ (เจ้าของ "เช็คก่อนว่า อัปแล้วมีปัญหาไหม อัปทุกอย่างเลย และเอาขึ้นได้เลย")
+- **ช่องโหว่**: `npm audit` เจอ Next 16.0.0–16.4.4 ระดับ moderate 7 ข้อ (แคช `use cache` รั่วข้ามผู้ใช้ · คุกกี้ HttpOnly หลุดบน Edge · SVG ผ่านตัวย่อภาพ ฯลฯ)
+- **ลองคู่ next 16.5.0 + ตัวแปลง 1.20.20 ก่อน ➔ build ล้ม**: ตัวแปลงตั้งแต่ 1.20.16 บังคับ `assets.html_handling = "none"` เมื่อเปิด `run_worker_first` — ค่านี้ไม่จับ `/cards` ไปหา `cards/index.html` ของ Astro จึงไม่ยอมเปลี่ยน
+- **ใช้คู่ next 16.4.6 + `@opennextjs/cloudflare` 1.20.15** (รุ่นสุดท้ายที่ไม่มีกติกานั้น · รองรับ next ≥ 16.4.1) ➔ `npm audit --omit=dev` เหลือ 0
+- ตรวจใน worker จริงตามกฎ INC-0285: `build:worker` ผ่าน · `wrangler dev` (ถอดเฉพาะ binding AI ที่ต้องต่อ Cloudflare) ได้ 200 ทั้ง `/api/auth/me` `/reset-password` `/admin` `/api/bootstrap` และหน้า Astro · `/readers` 301 ไปหน้าแรก · `/en/cards` noindex · sitemap 228 URL ไม่มี `/en` และ `/readers` · webhook ไม่มีลายเซ็นตอบ 401 · log `StaticAssetsIncrementalCache ... read-only` มีเหมือนกันในรุ่นเดิม
+- ตรึงคู่ใหม่ใน `test-next-adapter-pair.ts` (`PROVEN_EXACT`) · หมายเหตุใน `.github/dependabot.yml` และ ADR-003
+- **ค้าง**: ยก next 16.5 ต้องแก้วิธีเสิร์ฟหน้า Astro ก่อน (ไม่ด่วน ช่องโหว่ปิดแล้วใน 16.4.6)
+
 ### 🗓️ 2026-12-04 (รอบ 364): ถอดระบบปรึกษาแม่หมอและ Reader Studio ทั้งหมด (เจ้าของ "เอาปรึกษาแม่หมอออกไปเลย ไม่ได้ใช้แล้ว" · เลือก "ลบออกจากหน้าเว็บ + ปิด API" · Reader Studio "เอาออกด้วย")
 - **ลบ**: หน้า `src/app/(th)/readers/*` · `src/app/(th)/r/*` · API `api/marketplace/*` (ยกเว้น webhook) · `api/studio/*` · `api/admin/{readers,bookings,studio-pass}` · `api/cron/booking-reminders` · คอมโพเนนต์ `marketplace/` `readers/` `studio/` · แท็บแอดมิน "แม่หมอ" และ "การจอง" · `src/lib/studio` · `reader-auth.ts` · ไลบรารีจอง/คิว/คอล/รีวิว/คัดกรองใน `src/lib/marketplace` · workflow `booking-reminders.yml` · ด่าน `test-marketplace-readers` `test-reader-studio` · CSS `v3-readers` `v3-consult`
 - **เส้นเก่า**: `/readers` และ `/readers/*` เด้ง 301 ไปหน้าแรก (`public/_redirects`) · ถอดออกจาก sitemap และ `run_worker_first` · ลิงก์ทุกจุด (เมนูหัวเว็บ · หน้าแรก · บัญชี · หน้าผลอ่าน · แชทด่วน · about · llms.txt) ถอดแล้ว
