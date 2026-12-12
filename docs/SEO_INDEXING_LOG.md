@@ -34,6 +34,7 @@
 | `npm run seo:gsc -- pairs` | คำค้นไทย ➔ หน้าที่ Google เอาไปแสดง — ใช้ตัดสินว่าต้องแก้ title หน้าไหน (เพิ่ม 2026-10-16 · workflow เก็บทุกสัปดาห์) |
 | `npm run seo:gsc -- inspect` | สถานะดัชนีทุกหน้าไทยใน sitemap จริง (`--en` / `--all` ได้) · ใช้โควตา 2,000 ครั้ง/วัน |
 | `npm run seo:gsc -- sitemaps --submit` | ส่ง `sitemap.xml` ซ้ำ + ดูว่า Google โหลดล่าสุดเมื่อไร |
+| `npm run seo:gsc -- sitemaps --remove <url>` | ถอด sitemap เก่าที่ค้างใน GSC (workflow: ช่อง `remove_sitemap`) · ห้ามถอด `sitemap.xml` หลัก สคริปต์บล็อกไว้ (เพิ่ม 2026-12-12) |
 
 ตัวเลือก: `--days <n>` · `--limit <n>` · `--json <ไฟล์>`
 
@@ -72,6 +73,13 @@ Service Account ที่ใช้: `seertarot-gsc@tarot-web-507218.iam.gservice
 GA4 ยังไม่มีอีเวนต์ซื้อแพ็กเกจ — ยอดซื้อจริงดูที่ `/admin`
 
 ---
+
+## 🧹 2026-12-12 — ล้างคำเตือน "หน้า noindex อยู่ใน sitemap" (run [48915306071](https://github.com/luminuy/tarot-web/actions/runs/48915306071) · กดเอง · `submit_sitemap: true`)
+
+- sitemap จริงมี 228 URL ไทยล้วน ไม่มี `/en` (ตรงกับ `src/app/sitemap.ts`) · คำเตือนค้างจาก sitemap รุ่นเก่าที่ Google จำไว้
+- ส่ง `sitemap.xml` ใหม่แล้ว: Google โหลดล่าสุด 2026-12-10 · URL 228 · error 0 · warning 0 · หน้าไทยเข้าดัชนี 225/228
+- ยังค้างใน GSC: `https://seertarot.net/readers/sitemap.xml` (ส่งล่าสุด 2026-10-22 · URL 0 · error 1 · ระบบ `/readers` ถอดแล้วรอบ 364) ➔ เพิ่มช่อง `remove_sitemap` ใน workflow (รอบ 366) แล้วถอดหลัง merge
+- **เจ้าของ**: กด "ตรวจสอบการแก้ไข" ในรายงานหน้า noindex (ไม่มีใน API)
 
 ## 📉 2026-12-04 — ผลค้นหาร่วงทั้งเว็บหลัง Google November 2026 Core Update (run [47304118208](https://github.com/luminuy/tarot-web/actions/runs/47304118208) · กดเอง · 7 วัน เทียบ run 46410704624 · 28 วัน)
 
