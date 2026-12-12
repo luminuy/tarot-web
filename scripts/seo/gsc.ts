@@ -11,6 +11,7 @@
  *   npm run seo:gsc -- pairs             คำค้นไทย ➔ หน้าที่ Google เอาไปแสดง (รู้ว่าต้องแก้ title หน้าไหน)
  *   npm run seo:gsc -- inspect           สถานะดัชนีรายหน้า ไล่ตาม sitemap จริง (ค่าเริ่มต้น = หน้าไทย)
  *   npm run seo:gsc -- sitemaps          ดู sitemap ที่ส่งไว้ (--submit = ส่ง sitemap.xml ซ้ำ)
+ *   npm run seo:gsc -- sitemaps --remove <url>   ถอด sitemap เก่าที่ค้างใน GSC (ห้ามถอด sitemap.xml หลัก)
  *
  * ตัวเลือกร่วม: --days <n> (ค่าเริ่ม 28) · --limit <n> · --json <ไฟล์> (เก็บผลดิบ)
  *
@@ -177,7 +178,26 @@ async function inspect(token: string, limit: number) {
   return results;
 }
 
+/**
+ * sitemap ที่ถอดได้ — ต้องอยู่ใต้ seertarot.net และไม่ใช่ sitemap หลัก
+ * (ถอด sitemap.xml หลักผิดตัว = Google เลิกอ่านรายการหน้าทั้งเว็บ)
+ */
+function removableSitemapUrl(raw: string | undefined): string {
+  const url = (raw ?? "").trim();
+  if (!/^https:\/\/seertarot\.net\/[A-Za-z0-9/_.-]*\.xml$/.test(url)) {
+    throw new Error(`--remove ต้องเป็น URL sitemap ใต้ https://seertarot.net/ ที่ลงท้าย .xml (ได้มา: ${url || "ว่าง"})`);
+  }
+  if (url === SITEMAP_URL) throw new Error(`ห้ามถอด ${SITEMAP_URL} (sitemap หลักของเว็บ)`);
+  return url;
+}
+
 async function sitemaps(token: string) {
+  const remove = arg("remove");
+  if (remove !== undefined) {
+    const url = removableSitemapUrl(remove);
+    await api(token, "DELETE", `${siteBase()}/sitemaps/${encodeURIComponent(url)}`);
+    console.log(`✦ ถอด ${url} ออกจาก Search Console แล้ว\n`);
+  }
   if (flag("submit")) {
     await api(token, "PUT", `${siteBase()}/sitemaps/${encodeURIComponent(SITEMAP_URL)}`);
     console.log(`✦ ส่ง ${SITEMAP_URL} ให้ Google แล้ว\n`);
@@ -198,11 +218,13 @@ async function sitemaps(token: string) {
 
 async function main() {
   const argv = process.argv.slice(2);
-  const valued = new Set(["--days", "--limit", "--json"]);
+  const valued = new Set(["--days", "--limit", "--json", "--remove"]);
   const command = argv.find((a, i) => !a.startsWith("--") && !valued.has(argv[i - 1])) ?? "queries";
   const days = Number(arg("days") ?? 28);
+  // ตรวจ URL ที่จะถอดก่อนขอ token — พิมพ์ผิดแล้วล้มทันที ไม่ต้องรอดึงรายงานเสร็จ
+  if (command === "sitemaps" && arg("remove") !== undefined) removableSitemapUrl(arg("remove"));
   const sa = loadServiceAccount(["GSC_SERVICE_ACCOUNT_JSON"]);
-  const scope = command === "sitemaps" && flag("submit")
+  const scope = command === "sitemaps" && (flag("submit") || arg("remove") !== undefined)
     ? "https://www.googleapis.com/auth/webmasters"
     : "https://www.googleapis.com/auth/webmasters.readonly";
   const token = await getAccessToken(sa, scope);

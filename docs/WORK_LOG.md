@@ -12,6 +12,12 @@
 
 ---
 
+### 🗓️ 2026-12-12 (รอบ 366): workflow `seo-gsc` ถอด sitemap เก่าที่ค้างใน GSC ได้ (เจ้าของ "ทำให้เลย")
+- **ที่มา**: ส่ง sitemap ใหม่แล้ว (run 48915306071) แต่ GSC ยังมี `/readers/sitemap.xml` ค้าง (URL 0 · error 1) และสคริปต์ทำได้แค่ส่ง/ดู
+- **เพิ่ม**: `npm run seo:gsc -- sitemaps --remove <url>` (`scripts/seo/gsc.ts`) + ช่อง `remove_sitemap` ใน `.github/workflows/seo-gsc.yml` (ส่งผ่าน env ตามกติกา script injection) · สคริปต์รับเฉพาะ URL ใต้ `https://seertarot.net/` ที่ลงท้าย `.xml` และ**บล็อกการถอด `sitemap.xml` หลัก** · ตรวจ URL ก่อนขอ token · ขอสิทธิ์เขียนเฉพาะตอน `--submit`/`--remove`
+- ตรวจ: `tsc -p tsconfig.scripts.json` ผ่าน · ลองสามกรณี: sitemap หลักถูกบล็อก · โดเมนอื่นถูกบล็อก · `/readers/sitemap.xml` ผ่านด่าน · YAML parse ผ่าน
+- **ค้าง**: หลัง merge กดรัน `seo-gsc.yml` ใส่ `remove_sitemap = https://seertarot.net/readers/sitemap.xml` · เจ้าของกด "ตรวจสอบการแก้ไข" ในรายงาน noindex ของ GSC
+
 ### 🗓️ 2026-12-05 (รอบ 365): ยก Next ปิดช่องโหว่ + เอารอบ 363–365 ขึ้นเว็บ (เจ้าของ "เช็คก่อนว่า อัปแล้วมีปัญหาไหม อัปทุกอย่างเลย และเอาขึ้นได้เลย")
 - **ช่องโหว่**: `npm audit` เจอ Next 16.0.0–16.4.4 ระดับ moderate 7 ข้อ (แคช `use cache` รั่วข้ามผู้ใช้ · คุกกี้ HttpOnly หลุดบน Edge · SVG ผ่านตัวย่อภาพ ฯลฯ)
 - **ลองคู่ next 16.5.0 + ตัวแปลง 1.20.20 ก่อน ➔ build ล้ม**: ตัวแปลงตั้งแต่ 1.20.16 บังคับ `assets.html_handling = "none"` เมื่อเปิด `run_worker_first` — ค่านี้ไม่จับ `/cards` ไปหา `cards/index.html` ของ Astro จึงไม่ยอมเปลี่ยน
