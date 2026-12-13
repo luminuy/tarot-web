@@ -85,7 +85,7 @@
   },
   "devDependencies": {
     "@astrojs/react": "7.1.9",
-    "@next/eslint-plugin-next": "^16.4.6",
+    "@next/eslint-plugin-next": "^16.5.0",
     "@opennextjs/cloudflare": "1.20.15",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/vite": "4.3.5",
